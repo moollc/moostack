@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Multi-pass Jamaican transcription + speaker diarization.
+set -euo pipefail
+
+SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
+BUNDLE="$(cd "$SCRIPTS/.." && pwd)"
+
+resolve_python() {
+  if [[ -n "${MOOSTACK_VENV:-}" && -x "${MOOSTACK_VENV}/bin/python" ]]; then
+    printf '%s\n' "${MOOSTACK_VENV}/bin/python"
+    return
+  fi
+  if [[ -n "${JA_TRANSCRIBE_HOME:-}" && -x "${JA_TRANSCRIBE_HOME}/.venv/bin/python" ]]; then
+    printf '%s\n' "${JA_TRANSCRIBE_HOME}/.venv/bin/python"
+    return
+  fi
+  if [[ -x "${BUNDLE}/.venv/bin/python" ]]; then
+    printf '%s\n' "${BUNDLE}/.venv/bin/python"
+    return
+  fi
+  printf 'ja-transcribe-multi: no venv found. Run %s/install.sh first.\n' "$BUNDLE" >&2
+  exit 1
+}
+
+export PYTHONUNBUFFERED=1
+export PYTHONPATH="${SCRIPTS}${PYTHONPATH:+:$PYTHONPATH}"
+exec "$(resolve_python)" "$SCRIPTS/transcribe_pipeline.py" "$@"

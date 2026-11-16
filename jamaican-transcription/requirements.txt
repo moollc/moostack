@@ -1,0 +1,12 @@
+# Install with ./install.sh, not by pip-installing this file alone.
+# Torch must come from the CPU index on Linux so pip does not pull a CUDA wheel.
+# Install webrtcvad-wheels before resemblyzer, then install resemblyzer with
+# --no-deps so pip does not try to compile the unmaintained webrtcvad source package.
+faster-whisper==1.2.1
+torch==2.15.0
+librosa==1.0.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+webrtcvad-wheels==2.0.14.post1
+resemblyzer==0.1.4
+numpy

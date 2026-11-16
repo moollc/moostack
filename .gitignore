@@ -1,0 +1,39 @@
+# Python environments (never commit a venv)
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Models, transcripts and media
+models/
+output/
+outputs/
+transcripts/
+*.transcript.md
+*.transcript.json
+speakers/*
+!speakers/.gitkeep
+
+# Audio and video that may be used as input
+*.ogg
+*.opus
+*.mp3
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.aifc
+*.aiff
+*.flac
+*.webm
+*.mkv
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

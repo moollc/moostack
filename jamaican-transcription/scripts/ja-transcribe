@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# One-pass Jamaican English / Patois transcription with faster-whisper.
+# Usage: ja-transcribe <audio file> [model]   (default model: medium)
+set -euo pipefail
+
+SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
+BUNDLE="$(cd "$SCRIPTS/.." && pwd)"
+
+resolve_python() {
+  if [[ -n "${MOOSTACK_VENV:-}" && -x "${MOOSTACK_VENV}/bin/python" ]]; then
+    printf '%s\n' "${MOOSTACK_VENV}/bin/python"
+    return
+  fi
+  if [[ -n "${JA_TRANSCRIBE_HOME:-}" && -x "${JA_TRANSCRIBE_HOME}/.venv/bin/python" ]]; then
+    printf '%s\n' "${JA_TRANSCRIBE_HOME}/.venv/bin/python"
+    return
+  fi
+  if [[ -x "${BUNDLE}/.venv/bin/python" ]]; then
+    printf '%s\n' "${BUNDLE}/.venv/bin/python"
+    return
+  fi
+  printf 'ja-transcribe: no venv found. Run %s/install.sh first.\n' "$BUNDLE" >&2
+  exit 1
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  printf '%s\n' \
+    "Usage: ja-transcribe <audio-or-video-file> [model]" \
+    "" \
+    "One-pass faster-whisper transcription for Jamaican English and Patois." \
+    "Default model is medium. Output is timestamped lines on stdout." \
+    "" \
+    "For meetings or any clip that needs speaker labels or a more careful" \
+    "recovery of weak Patois, use ja-transcribe-multi instead." \
+    "" \
+    "The audio is converted to 16 kHz mono PCM first (requires ffmpeg)."
+  exit 0
+fi
+
+f="${1:?usage: ja-transcribe <audio> [model]}"
+m="${2:-medium}"
+
+tmp_dir="${TMPDIR:-/tmp}"
+tmp="$(mktemp "${tmp_dir}/ja-transcribe.XXXXXX")"
+wav="${tmp}.wav"
+trap 'rm -f "$tmp" "$wav"' EXIT
+
+ffmpeg -hide_banner -loglevel error -y -i "$f" -ar 16000 -ac 1 -c:a pcm_s16le "$wav"
+
+export PYTHONUNBUFFERED=1
+export PYTHONPATH="${SCRIPTS}${PYTHONPATH:+:$PYTHONPATH}"
+exec "$(resolve_python)" "$SCRIPTS/transcribe_onepass.py" "$wav" "$m"
