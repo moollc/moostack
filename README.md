@@ -1,5 +1,7 @@
 # moostack
 
+**Sort your life out with the least amount of effort.**
+
 Public, general-purpose skill bundles for coding and personal agents. Each bundle is a folder you can copy into Cursor, Claude Code or another agent that loads `SKILL.md` files. The published skill files are machine-agnostic: they contain no host-specific paths, private names or account details.
 
 These started as working habits from production use and were rewritten so they travel. They are not a hosted product and they are not tied to one model vendor.
