@@ -1,14 +1,16 @@
-# WhatsApp Web safety
+# WhatsApp Web workflow
 
-A protocol for agents that read or send WhatsApp through the official `https://web.whatsapp.com/` interface, on the user's own account. It is for careful, rate-limited personal use: fewer sender mix-ups, fewer skipped voice notes, fewer stale "latest" reports, no accidental Enter sends and no second-tab lockouts.
+Works with: either an agent with its own computer or an agent driving your desktop or browser, using a linked WhatsApp Web session.
+
+A protocol for agents that read or send WhatsApp through the official `https://web.whatsapp.com/` interface on the user's own account. It helps an agent handle everyday messaging the way a person would: fewer sender mix-ups, fewer skipped voice notes, fewer stale "latest" reports, no accidental Enter sends and no second-tab lockouts.
 
 There are no scripts to install. Copy this folder into your agent's skill library and treat it as required before any WhatsApp task. Always pair it with [human-paced-browser](../human-paced-browser/). For Jamaican English or Patois voice notes, also use [jamaican-transcription](../jamaican-transcription/).
 
-This is not a guide to bulk outreach, unsolicited messaging or disguising automation. Use the official UI only and stay within ordinary personal pacing.
+Use the official UI only and keep a human pace. Do not use this workflow for bulk or unsolicited messaging.
 
-## Why a Web session needs care
+## Why pacing matters on Web
 
-A linked WhatsApp Web session often runs from a desktop, office or cloud IP, which is not the same as using the phone. Work slowly. Batching new contacts, bursting identical drafts or rapid-clicking Send on several pre-staged drafts is unlike ordinary personal use and can interrupt the linked session.
+A linked WhatsApp Web session often runs from a desktop, office or cloud IP, which is not the same as using the phone. Pace the work like a person. Batching new contacts, bursting identical drafts or rapid-clicking Send on several pre-staged drafts can interrupt the linked session.
 
 ## What's in the skill
 

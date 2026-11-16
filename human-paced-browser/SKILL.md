@@ -8,11 +8,15 @@ description: >-
 
 # Human-paced browser workflow
 
+Works with: either an agent with its own computer or an agent driving your desktop or browser.
+
 ## Purpose
 
 When you operate a browser on the user's behalf, work the way a calm, attentive person would: one tab, one task at a time, reading what is on screen, clicking what a person would click and pausing between steps. This keeps load on sites low, keeps the user's signed-in session healthy and produces better results because you actually read the page instead of firing blind requests.
 
 This skill is about **workflow and etiquette**, not about disguising automation. Do not use fingerprint spoofing, header tricks, proxy rotation, or CAPTCHA-solving. If a site pushes back, stop and hand control to the user (see "When the site pushes back").
+
+If a route looks like a scam, spam or adult site or would hand the user's info to another untrusted party, stop, warn and offer a safer option.
 
 ## When to use
 

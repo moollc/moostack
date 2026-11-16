@@ -1,5 +1,7 @@
 # Natural writing style
 
+Works with: any agent. No special computer or browser required.
+
 House style for emails, messages, proposals, scripts and documents: sound like a concise person, not a model.
 
 There are no scripts to install. Copy this folder into your agent's skill library and apply it whenever the agent writes or edits on the user's behalf. Treat the rules as defaults; if the user edits a draft, their wording wins and the skill should learn from the diff.

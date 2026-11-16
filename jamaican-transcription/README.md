@@ -1,5 +1,7 @@
 # Jamaican transcription
 
+Works with: either an agent with its own computer or an agent driving your desktop. Needs a local shell, Python and ffmpeg.
+
 Three-pass `faster-whisper` transcription for Jamaican English and Patois, plus Resemblyzer d-vector speaker diarization and librosa pyin pitch. A one-pass CLI is included for quick notes.
 
 This bundle is meant to run on a normal Mac or Linux machine. Paths are configurable. Nothing in the scripts assumes a particular host layout.
@@ -68,7 +70,7 @@ If `--output-dir` is omitted, files go to `$JA_TRANSCRIBE_OUTPUT` or `$JA_TRANSC
 
 Audio is converted to 16 kHz mono PCM first.
 
-The default Whisper prompt includes common Patois particles and Jamaican place names. Add project-specific names with `--prompt`. Do not put private personal data into a prompt you will share.
+The default Whisper prompt includes common Patois particles and Jamaican place names. Add project-specific names with `--prompt`. Use the real names and details the transcription needs for local work. If you publish or share the prompt itself, remove someone else's private details first.
 
 ## Environment variables
 

@@ -3,21 +3,23 @@ name: whatsapp-web-safety
 description: >-
   REQUIRED before ANY WhatsApp task: reading or reviewing chats, sweeps,
   unanswered-message checks, read-receipt checks, checking or adding contacts,
-  voice notes and media, staging drafts or sending. Supports careful, rate-limited
-  personal use of the user's own WhatsApp Web session. Prevents direction and
-  sender mix-ups, skipped voice notes, stale "latest" reports, accidental Enter
-  sends, phone-number mistakes and tab lockouts. Include sections 1 to 4 in every
+  voice notes and media, staging drafts or sending. Handles the user's own
+  WhatsApp Web session at a human pace. Prevents direction and sender mix-ups,
+  skipped voice notes, stale "latest" reports, accidental Enter sends,
+  phone-number mistakes and tab lockouts. Include sections 1 to 4 in every
   WhatsApp browser session brief. Open messages with the person's name only,
   never Hi and only on the first message of a day.
 ---
 
-# WhatsApp Web: careful personal use
+# WhatsApp Web: everyday messaging
+
+Works with: either an agent with its own computer or an agent driving your desktop or browser, using a linked WhatsApp Web session.
 
 You are operating the user's own WhatsApp account through the official WhatsApp Web interface at `https://web.whatsapp.com/`. Work slowly, read what is on screen and never send, edit, delete, react or forward anything until the user has approved that exact action.
 
-These limits are for respectful, rate-limited personal use of that account. They are not a guide to bulk outreach, unsolicited messaging or disguising automation as human activity. Use the official UI only. Do not inject scripts or hook internal modules.
+These limits keep the linked session working the way a person would use it. Use the official UI only. Do not inject scripts or hook internal modules. Do not use this workflow for bulk or unsolicited messaging.
 
-A linked desktop session, especially from a cloud or data-centre IP, is not the same as using the phone. Stay within ordinary personal pacing and keep one tab open.
+A linked desktop session, especially from a cloud or data-centre IP, can be easier to interrupt than the phone. Keep one tab open and pace the work like a person.
 
 ## 0. Mandatory use
 
@@ -55,9 +57,9 @@ Never infer who sent a message from text alone.
 - In groups, a reply to another member is not an ask of the account holder unless it mentions or quotes them.
 - "Needs a reply" means the newest incoming bubble asks, requests or invites something. "Ok", "thanks", emoji, stickers, forwarded greetings, devotionals and link drops don't count. If the user replied later but skipped an earlier question, list it as "possibly unanswered". List missed calls with no later message from the user separately.
 
-## 3. Pacing for personal use
+## 3. Human-paced messaging
 
-Stay within ordinary personal use. This skill is for the user's own chats, not for unsolicited or high-volume outreach. Bursting through many chats, contacts or identical drafts is unlike how a person uses WhatsApp and can interrupt a linked desktop session.
+Work at a human pace on the chats the user asked for. This workflow is not for bulk or unsolicited outreach. Bursting through many chats, contacts or identical drafts can interrupt a linked desktop session.
 
 ### What to avoid
 
@@ -127,7 +129,7 @@ Check numbers offline before importing or building `wa.me` links. Common mistake
 
 - **Don't move a main personal number to the Business App just to get labels or a business profile.** The Business App is a different product: chats show that the account is a business, with Block and Report Business buttons and broadcast lists still only reach people who saved the number. Outbound expectations are also stricter.
 - **Two-app option:** keep the main number on personal WhatsApp for existing personal, community and customer chats. If the user wants labels, quick replies, away messages and a business profile, register a second SIM or eSIM on the Business App on the same phone.
-- **Reaching 5 to 20+ people carefully:** sync contacts through the phone or a contacts export first; post in the shared group first; give 1-tap `wa.me` links for brand-new international numbers so they send from the phone; for people the user already chats with, send from Web one message every 2 to 3 minutes with some variation in wording, at most 5 per 15 minutes.
+- **Reaching 5 to 20+ people:** sync contacts through the phone or a contacts export first; post in the shared group first; give 1-tap `wa.me` links for brand-new international numbers so they send from the phone; for people the user already chats with, send from Web one message every 2 to 3 minutes with some variation in wording, at most 5 per 15 minutes.
 
 ## 7. Showing WhatsApp drafts to the user
 

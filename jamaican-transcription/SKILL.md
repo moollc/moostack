@@ -9,6 +9,8 @@ description: >-
 
 # Jamaican transcription
 
+Works with: either an agent with its own computer or an agent driving your desktop. Needs a local shell, Python and ffmpeg.
+
 Transcribe Jamaican English and Patois audio or video (WhatsApp `.ogg` voice notes, `.mp4`, `.mov`, `.m4a`, `.wav`, `.aifc` and similar) with a three-pass `faster-whisper` pipeline (`large-v3` plus a `medium` cross-check) and neural speaker detection (Resemblyzer d-vectors, pitch/F0 analysis and mid-segment turn splitting).
 
 A simpler one-pass CLI (`ja-transcribe`) is included for quick notes. Use `ja-transcribe-multi` for meetings, group chats or any clip where speaker labels or careful recovery of weak Patois matter.

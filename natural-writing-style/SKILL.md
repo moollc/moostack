@@ -10,6 +10,8 @@ description: >-
 
 # Natural human writing and editing style
 
+Works with: any agent. No special computer or browser required.
+
 Apply every rule below to any email, message, proposal, script or document written or edited on the user's behalf. These are house-style defaults; if the user has a different habit for a given piece, follow the user.
 
 ## 0. Situational structure: purpose and solution first (or solution first), details after

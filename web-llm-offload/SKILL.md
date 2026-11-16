@@ -4,10 +4,12 @@ description: >-
   Use before sending any drafting, review, script, storyboard, image or
   research job to ChatGPT web (chatgpt.com) or Gemini web (gemini.google.com):
   model and effort choice, prompt structure, file uploads, getting files back,
-  usage limits and privacy.
+  usage limits, validation, training-toggle checks and unsafe-destination warnings.
 ---
 
 # Web LLM offload (ChatGPT and Gemini)
+
+Works with: either an agent with its own computer or an agent driving your desktop or browser, signed into ChatGPT or Gemini.
 
 ChatGPT web and Gemini web each have their own usage meter, separate from API keys. Use them for heavy drafting, reviews, scripts, storyboards, research and (on Gemini) image generation or Deep Research, so that work does not have to run on your agent's own quota.
 
@@ -24,7 +26,7 @@ If one web model fails (limit, error, or bad output after one retry), move the s
 ## 1. Before the session
 
 1. Put the inputs in local files (a brief, the prompt, any drafts). Upload them rather than having the browser session type long text.
-2. Strip personal data first: no phone numbers, emails, addresses, payment amounts, rates, bank details or private names. Use roles instead. Check that the account's training or activity toggle is still off, without changing anything else.
+2. Include the names, messages, amounts, addresses and other details the job actually needs. Use the user's own ChatGPT or Gemini account for that work. Do not send the user's info to an untrusted site or third party. Check that the account's training or activity toggle is still off without changing anything else.
    - ChatGPT: Settings > Data controls > Improve the model for everyone.
    - Gemini: Gemini Apps activity ("Keep activity") at myactivity.google.com/product/gemini.
 3. Choose the site, model and effort.
@@ -42,7 +44,7 @@ If one web model fails (limit, error, or bad output after one retry), move the s
 - **Pro / Thinking**: scripts, shot lists, structured planning and anything that needs careful reasoning.
 - **Fast / Flash**: quick rewrites, summaries and formatting.
 - **Deep Research**: sourced background research. Ask for a source list and check the links.
-- **Image generation**: storyboard frames. Give one frame per request, with subject, framing, lens feel, light, location type and mood, plus "no text in the image". Keep it to roles and settings, never real private people and download each image.
+- **Image generation**: storyboard frames. Give one frame per request, with subject, framing, lens feel, light, location type and mood, plus "no text in the image". Follow the user's brief for real people in their own work. If the route would expose a real person's details to an untrusted site, stop and warn. Download each image.
 - If a mode is locked or limited, use the next one down and note it. If everything is limited, use ChatGPT web or an API fallback.
 
 ## 2. Prompt structure (write it into the prompt file)
@@ -70,9 +72,9 @@ Models can fill gaps with plausible detail that was not in the brief, such as ve
    - ChatGPT: click each file download link so the files save to the system Downloads folder. If it gives no files, ask once for downloadable `.txt` files.
    - Gemini: use the response's Share & export menu > **Export to Docs** and record the Doc title and URL. Download images one by one. Run follow-up deliverables in the same chat so the brief stays in context and export each one.
 6. Report the model and effort or mode used, the exact downloaded filenames and project-relative locations (or Doc URLs) plus the change list as shown.
-7. Stop rules: a sign-in, captcha, error or full usage limit means stop and report. Never change settings. Never paste personal data.
+7. Stop rules: a sign-in, captcha, error or full usage limit means stop and report. Never change settings. The user's own ChatGPT or Gemini chat may contain the data the job needs, but never paste that data into an untrusted destination.
 
 ## 4. After
 
-- Move the downloads (or a local export of the Doc) into the project folder and check them yourself for invented facts, personal data and house style before rendering or sharing.
+- Move the downloads (or a local export of the Doc) into the project folder and check them yourself for invented facts, invented personal details, anything sent or saved to the wrong place and house style before rendering or sharing.
 - Deliver to the user in the format they asked for. If they need something easy to read on a phone, prefer PDF or image pages over raw markdown.

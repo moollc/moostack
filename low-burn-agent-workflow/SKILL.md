@@ -9,6 +9,8 @@ description: >-
 
 # Low-burn agent workflow
 
+Works with: any agent. No special computer or browser required.
+
 Before starting work that could take more than a couple of tool rounds, choose the **fastest cost-effective path** that still gets the right result. Ask once, silently: *Should this take this many steps, sessions, or minutes?* If not, cut the path. Prefer fewer tools and shorter passes. Do **not** abandon the right tool for a hacky shortcut. Use the right tool **effectively** (tight steps, no wander).
 
 ## Low-burn habits
