@@ -13,9 +13,11 @@ This bundle is meant to run on a normal Mac or Linux machine. Paths are configur
 ## Requirements
 
 - Python 3.10 or newer
-- ffmpeg on your `PATH` (macOS: `brew install ffmpeg`; Debian/Ubuntu: `sudo apt install ffmpeg`)
+- ffmpeg on your `PATH` (macOS: `brew install ffmpeg`; Debian/Ubuntu: `sudo apt install ffmpeg`; Windows: `winget install FFmpeg` or `choco install ffmpeg`)
 - Several gigabytes of disk for the Whisper weights on first run (`large-v3` and `medium`)
 - CPU is enough. A few minutes of audio takes a few minutes on a typical laptop CPU.
+
+The `install.sh` wrappers and CLIs are tested on macOS and Linux only. On Windows you can install ffmpeg with winget or Chocolatey, but you should run the pipeline in WSL or expect to adapt the shell scripts yourself.
 
 ### Apple Silicon
 

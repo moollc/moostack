@@ -3,28 +3,33 @@ name: whatsapp-web-safety
 description: >-
   REQUIRED before ANY WhatsApp task: reading or reviewing chats, sweeps,
   unanswered-message checks, read-receipt checks, checking or adding contacts,
-  voice notes and media, staging drafts or sending. Prevents anti-spam bans,
-  direction and sender mix-ups, skipped voice notes, stale "latest" reports,
-  accidental Enter sends, phone-number bugs and tab lockouts. Include sections
-  1 to 4 in every WhatsApp browser session brief. Open messages with the
-  person's name only, never Hi, and only on the first message of a day.
+  voice notes and media, staging drafts or sending. Supports careful, rate-limited
+  personal use of the user's own WhatsApp Web session. Prevents direction and
+  sender mix-ups, skipped voice notes, stale "latest" reports, accidental Enter
+  sends, phone-number mistakes and tab lockouts. Include sections 1 to 4 in every
+  WhatsApp browser session brief. Open messages with the person's name only,
+  never Hi and only on the first message of a day.
 ---
 
-# WhatsApp Web safe operations, read-receipt and anti-pitfall protocol
+# WhatsApp Web: careful personal use
 
-WhatsApp Web runs as a linked desktop session, often from a cloud or data-centre IP, which Meta's anti-spam heuristics watch far more closely than a phone on a carrier IP. Follow every rule below on any task that touches `https://web.whatsapp.com/`.
+You are operating the user's own WhatsApp account through the official WhatsApp Web interface at `https://web.whatsapp.com/`. Work slowly, read what is on screen and never send, edit, delete, react or forward anything until the user has approved that exact action.
+
+These limits are for respectful, rate-limited personal use of that account. They are not a guide to bulk outreach, unsolicited messaging or disguising automation as human activity. Use the official UI only. Do not inject scripts or hook internal modules.
+
+A linked desktop session, especially from a cloud or data-centre IP, is not the same as using the phone. Stay within ordinary personal pacing and keep one tab open.
 
 ## 0. Mandatory use
 
 - Load this skill before every WhatsApp task: reviews, "check my messages", sweeps, read-receipt checks, contact work, drafting, sending and voice notes. Also load the Jamaican transcription skill whenever voice notes or videos in Jamaican English or Patois may be involved.
 - Browser automation tools cannot see your skill library on their own. Include sections 1 to 4 in full in every WhatsApp browser brief, together with the DISPATCH RULES block from `human-paced-browser`. A brief without them is not allowed.
 - Scheduled jobs that read WhatsApp must name this skill as their first step.
-- Read the screen visually. Never inject page scripts, console/evaluate snippets or DOM scrapers into WhatsApp Web (the browser skill forbids page script injection and Meta detects injected hooks). Zoom in when a detail is small.
+- Read the screen visually. Never inject page scripts, console/evaluate snippets or DOM scrapers into WhatsApp Web (the browser skill forbids page script injection). Zoom in when a detail is small.
 - Every relevant voice note gets downloaded and transcribed (rule 4.5). If a browser session comes back with a voice note marked "blob only", "no audio file" or "not played", don't accept it or pass it on as a gap. Send it back to download and transcribe it.
 - When the user asks for "the" message or voice note from someone, assume they mean the newest one on their phone. Apply the freshness check (rule 4.6) and always state the date and time of the item you relay, in the user's timezone.
 - "Last N" with no unit (for example "the last 30") means the N most recent chats in the chat list, groups included, not N days. A sweep counts chats from the top of the list.
 - Nothing is sent, edited, deleted, reacted to or forwarded without the user's explicit OK for that exact message.
-- Drafts and sends follow the openings rule in section 3.1: no "Hi", and the person's name only on the first message of a day.
+- Drafts and sends follow the openings rule in section 3.1: no "Hi" and the person's name only on the first message of a day.
 
 ## 1. Read receipts (zoom, never guess)
 
@@ -50,27 +55,29 @@ Never infer who sent a message from text alone.
 - In groups, a reply to another member is not an ask of the account holder unless it mentions or quotes them.
 - "Needs a reply" means the newest incoming bubble asks, requests or invites something. "Ok", "thanks", emoji, stickers, forwarded greetings, devotionals and link drops don't count. If the user replied later but skipped an earlier question, list it as "possibly unanswered". List missed calls with no later message from the user separately.
 
-## 3. Anti-spam pacing and ban triggers
+## 3. Pacing for personal use
 
-### What triggers bans or logouts
+Stay within ordinary personal use. This skill is for the user's own chats, not for unsolicited or high-volume outreach. Bursting through many chats, contacts or identical drafts is unlike how a person uses WhatsApp and can interrupt a linked desktop session.
 
-1. Adding several new contacts inside WhatsApp Web's New Contact form, especially across foreign country codes (`+58`, `+234`, `+509`, `+1-784`, `+1-829`, `+1-268`), from a cloud IP. Meta reads it as number scraping.
+### What to avoid
+
+1. Adding several new contacts inside WhatsApp Web's New Contact form, especially across mixed country codes (`+58`, `+234`, `+509`, `+1-784`, `+1-829`, `+1-268`), from a desktop or cloud session. Add contacts one at a time, or import them through the phone or a contacts file (see the pacing table).
 2. Typing 5 or more numbers or names into the search box within seconds.
-3. Staging drafts across 5 or more chats in a minute or two and the **pre-staged draft trap**: even if the agent never sends, the user clicking Send on 8 or 9 staged drafts in 20 seconds fires a burst from a cloud browser and can get the session revoked.
+3. Staging drafts across 5 or more chats in a minute or two. Even if the agent never presses Send, the user clicking Send on many staged drafts in a short burst can interrupt the linked session.
 4. Identical copy-paste messages across 3 or more chats that differ only by name.
-5. Cold outreach to people who don't have the user's number saved.
-6. Heavy activity in the first 10 to 15 minutes after linking by QR code.
+5. Messaging people who do not already have the user's number saved, unless the user has clearly asked to contact that person and you have followed the slower pacing below.
+6. Heavy activity in the first 10 to 15 minutes after linking by QR code. Let the session settle first.
 
 ### Pacing table
 
-| Operation | Cadence | Pattern | Hard cap |
+| Operation | Cadence | Pattern | Limit |
 |---|---|---|---|
 | After a QR relink | Wait 10 to 15 minutes | Stay idle on the main view; read at most 1 or 2 top chats | 0 sends or contact adds in the first 10 minutes |
 | Adding contacts | Never batch inside WA Web | Normalise to E.164 offline, then import through a contacts CSV or `.vcf`, or give the user 1-tap `https://wa.me/<E164>` links | At most 1 single contact per 10 minutes |
 | Reading chats | 3 to 8 seconds between chats (8 to 15 for long reads) | Scroll the chat list naturally rather than rapid searches; pause 2 minutes after every 5 chats | 5 chats per batch |
-| Messaging warm contacts | 90 to 180 seconds between chats with random jitter | Open chat, wait 4 to 8 s, type, wait 5 to 10 s before sending or leaving | 5 messages per 15 minutes |
-| Messaging cold contacts | 15 to 30 minutes apart | Prefer the user's phone through `wa.me` links, or a shared group first | 1 or 2 per 30 minutes |
-| Pre-staging drafts | At most 2 or 3 staged at once | For 4 or more recipients, review the drafts in chat or a shared sheet, then drip-send one by one with 90 to 180 s spacing, or give `wa.me` links | Never 4 or more sends in under 60 s |
+| Messaging people the user already chats with | 90 to 180 seconds between chats, with some variation | Open chat, wait 4 to 8 s, type, wait 5 to 10 s before sending or leaving | 5 messages per 15 minutes |
+| Messaging someone new (only when the user asked) | 15 to 30 minutes apart | Prefer the user's phone through `wa.me` links, or a shared group first | 1 or 2 per 30 minutes |
+| Pre-staging drafts | At most 2 or 3 staged at once | For 4 or more recipients, review the drafts in chat or a shared sheet, then send one by one with 90 to 180 s spacing, or give `wa.me` links | Never 4 or more sends in under 60 s |
 
 ### 3.1 Openings and names (user voice)
 
@@ -81,15 +88,15 @@ Never open a WhatsApp message with "Hi", "Hey", "Hello", "Good morning" or "Good
 - This applies to staged drafts, edits and sends, including follow-ups throughout the day.
 - Adapt the wording to the user's own voice if they have a different habit, but never invent a greeting they did not ask for.
 
-### Anti-template rule
+### Do not send identical templates
 
-Never send or stage identical strings to 3 or more recipients. Keep the user's meaning and tone but vary punctuation and sentence order, and tell the user you varied them. Follow the openings rule above (name only on the first message of a day, never "Hi"). Examples of first-of-day variations:
+Never send or stage identical strings to 3 or more recipients. Keep the user's meaning and tone but vary punctuation and sentence order and tell the user you varied them. Follow the openings rule above (name only on the first message of a day, never "Hi"). Examples of first-of-day variations:
 
 - "Pat, checking in to make sure you're all set for the coming week."
 - "Jordan, just checking you're all set for the upcoming week."
 - "Rae, reaching out to make sure everything is set on your end for the coming week."
 
-When the recipients share a group (class, crew, project), propose one group post first and follow up 1:1 only with non-responders.
+When the recipients share a group (class, crew, project), propose one group post first and follow up 1:1 only with people who have not responded.
 
 ## 4. Operating rules
 
@@ -106,7 +113,9 @@ When the recipients share a group (class, crew, project), propose one group post
 11. **File downloaded media.** Don't leave voice notes and documents loose in Downloads if you will need them again. Move each file into a dated inbox such as `whatsapp_inbox/<YYYY-MM-DD>/<Chat Name>/` (date of the sweep, in the user's timezone) and save a short `chat.md` there with the relevant messages quoted word for word with sender and time. Transcribe voice notes and videos with the `jamaican-transcription` bundle (or your usual transcriber). Extract text from images and PDFs when that helps the review. Read those outputs instead of reprocessing media. Mark failed or rate-limited items clearly so a later pass can retry them.
 12. **Still images, PDFs and other files where quality matters** (official documents, invoices, artwork, contracts) must be attached as Document, not as a compressed photo, so WhatsApp does not downgrade them. Videos of 100 MB or less still follow rule 10 and stay as videos.
 
-## 5. Phone number and country-code traps
+## 5. Phone number and country-code formatting
+
+Check numbers offline before importing or building `wa.me` links. Common mistakes:
 
 - **Trunk 0 left in:** a local Venezuelan number written `0424XXXXXXX` is `+58 424-XXXXXXX` (drop the leading 0 after `+58`).
 - **Mislabelled country columns:** a row saying one country with another country's address style and prefix (for example `234...`) should be checked against the prefix, not the label. Nigeria is `+234`.
@@ -114,15 +123,15 @@ When the recipients share a group (class, crew, project), propose one group post
 - **Not `+1`:** Haiti `+509` (8 digits), Venezuela `+58` (10 digits, no trunk 0), Nigeria `+234` (10 digits, no trunk 0), Guyana `+592` (7 digits), Suriname `+597`, UK `+44`.
 - Run an offline check of digits, length, prefix and the address against the country column before importing or building links.
 
-## 6. Personal WhatsApp vs WhatsApp Business App vs Cloud API
+## 6. Personal WhatsApp, the Business App and the Cloud API
 
-- **Don't move a main personal number to the Business App just to avoid bans.** The Business App is policed more strictly for cold outbound messages, every chat shows "This chat is with a business account" with Block and Report Business buttons and broadcast lists still only reach people who saved the number.
-- **Dual-app option:** keep the main number on personal WhatsApp for existing personal, community and customer chats. If the user wants labels, quick replies, away messages and a business profile, register a second SIM or eSIM on the Business App on the same phone.
-- **Reaching 5 to 20+ people safely:** sync contacts through the phone or a contacts export first; post in the shared group first; give 1-tap `wa.me` links for brand-new international numbers so they send from the phone; for warm contacts on Web, drip one message every 2 to 3 minutes with jitter and unique wording, at most 5 per 15 minutes.
+- **Don't move a main personal number to the Business App just to get labels or a business profile.** The Business App is a different product: chats show that the account is a business, with Block and Report Business buttons and broadcast lists still only reach people who saved the number. Outbound expectations are also stricter.
+- **Two-app option:** keep the main number on personal WhatsApp for existing personal, community and customer chats. If the user wants labels, quick replies, away messages and a business profile, register a second SIM or eSIM on the Business App on the same phone.
+- **Reaching 5 to 20+ people carefully:** sync contacts through the phone or a contacts export first; post in the shared group first; give 1-tap `wa.me` links for brand-new international numbers so they send from the phone; for people the user already chats with, send from Web one message every 2 to 3 minutes with some variation in wording, at most 5 per 15 minutes.
 
 ## 7. Showing WhatsApp drafts to the user
 
 1. Show the draft text on its own in a copyable block (one message per block, no wrapping quote marks), so the user can copy it in one tap.
-2. In the same step, ask clearly whether to send it to that chat, with a way for the user to approve as-is, hold off, or paste an edited version.
-3. If the user types or pastes an edited version, that text is the approved message. Send it exactly as written, once (trim only accidental double spaces or trailing whitespace), and do not re-ask.
+2. In the same step, ask clearly whether to send it to that chat, with a way for the user to approve as-is, hold off or paste an edited version.
+3. If the user types or pastes an edited version, that text is the approved message. Send it exactly as written, once (trim only accidental double spaces or trailing whitespace). Do not re-ask.
 4. Never present a WhatsApp draft only as a prose quote when approval is needed. Nothing goes out until the user has approved that exact text.

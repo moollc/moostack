@@ -25,11 +25,11 @@ Before starting work that could take more than a couple of tool rounds, choose t
 
 ## Prefer, in order
 
-1. **Data already in hand** — memory, the current transcript, local files, known IDs.
-2. **The product tool meant for the job** — the app, CLI or API the user already uses for that artifact — used in one short pass.
-3. **The official connector, export or API** — for sync and file storage alongside that tool.
-4. **Local generation** — only when the product tool cannot produce the artifact, or the user asked for a non-app format.
-5. **Extra sessions or retries** — only when the first short path failed for a concrete reason.
+1. **Data already in hand**: memory, the current transcript, local files, known IDs.
+2. **The product tool meant for the job**: the app, CLI or API the user already uses for that artifact: used in one short pass.
+3. **The official connector, export or API**: for sync and file storage alongside that tool.
+4. **Local generation**: only when the product tool cannot produce the artifact, or the user asked for a non-app format.
+5. **Extra sessions or retries**: only when the first short path failed for a concrete reason.
 
 ## Anti-patterns
 

@@ -97,7 +97,7 @@ def write_markdown(path: Path, doc: dict[str, Any]) -> None:
         lines.append(f"- Speaker hint: {doc['speaker_hint']}")
     lines.append(f"- Generated: {doc.get('generated_at')}")
     lines.append(
-        "- Models: large-v3 int8 (pass 1–3), medium int8 (pass 3 cross-check)"
+        "- Models: large-v3 int8 (pass 1-3), medium int8 (pass 3 cross-check)"
         if not doc.get("skip_multipass")
         else "- Models: large-v3 int8 (pass 1 only; --skip-multipass)"
     )
@@ -131,10 +131,10 @@ def write_markdown(path: Path, doc: dict[str, Any]) -> None:
         start = float(seg.get("start") or 0)
         end = float(seg.get("end") or start)
         if start - cursor >= 1.2:
-            lines.append(f"**[{format_clock(cursor)}–{format_clock(start)}]** [...]")
+            lines.append(f"**[{format_clock(cursor)}-{format_clock(start)}]** [...]")
             lines.append("")
         label = seg.get("speaker_label") or seg.get("speaker") or ""
-        head = f"**[{format_clock(start)}–{format_clock(end)}]"
+        head = f"**[{format_clock(start)}-{format_clock(end)}]"
         if label:
             head += f" {label}"
         head += "**"
@@ -144,7 +144,7 @@ def write_markdown(path: Path, doc: dict[str, Any]) -> None:
         cursor = max(cursor, end)
     duration = float(doc.get("duration_sec") or 0)
     if duration - cursor >= 1.2:
-        lines.append(f"**[{format_clock(cursor)}–{format_clock(duration)}]** [...]")
+        lines.append(f"**[{format_clock(cursor)}-{format_clock(duration)}]** [...]")
         lines.append("")
     notes = doc.get("pass_notes") or {}
     lines.append("## Pass notes")
@@ -174,7 +174,7 @@ def write_markdown(path: Path, doc: dict[str, Any]) -> None:
         lines.append("")
         for item in doc["disagreements"]:
             lines.append(
-                f"- [{format_clock(item['start'])}–{format_clock(item['end'])}] "
+                f"- [{format_clock(item['start'])}-{format_clock(item['end'])}] "
                 f"large-v3: {item.get('large_v3')!r}; medium: {item.get('medium')!r}"
             )
     lines.append("")

@@ -1,6 +1,6 @@
 # moostack
 
-Public, general-purpose skill bundles for coding and personal agents. Each bundle is a folder you can copy into Cursor, Claude Code or another agent that loads `SKILL.md` files. The skills are machine-agnostic: no host-specific paths, no private names, no account details.
+Public, general-purpose skill bundles for coding and personal agents. Each bundle is a folder you can copy into Cursor, Claude Code or another agent that loads `SKILL.md` files. The skills are machine-agnostic: no host-specific paths, no private names and no account details.
 
 These started as working habits from production use and were rewritten so they travel. They are not a hosted product and they are not tied to one model vendor.
 
@@ -9,11 +9,11 @@ These started as working habits from production use and were rewritten so they t
 | Bundle | What it is |
 |---|---|
 | [jamaican-transcription](jamaican-transcription/) | Multi-pass (and one-pass) faster-whisper transcription for Jamaican English and Patois, with speaker diarization |
-| [human-paced-browser](human-paced-browser/) | Browse, shop and fill web apps like a calm person, not a scraper |
-| [whatsapp-web-safety](whatsapp-web-safety/) | Safe WhatsApp Web reads and sends: pacing, sender attribution, voice notes, draft approval |
-| [low-burn-agent-workflow](low-burn-agent-workflow/) | Spend the least quota that still gets the result; pick the fastest honest path first |
+| [human-paced-browser](human-paced-browser/) | Browse, shop and fill web apps like a calm person rather than a scraper |
+| [whatsapp-web-safety](whatsapp-web-safety/) | Careful personal use of WhatsApp Web: pacing, sender attribution, voice notes and draft approval |
+| [low-burn-agent-workflow](low-burn-agent-workflow/) | Spend the least quota that still gets the result and pick the fastest honest path first |
 | [web-llm-offload](web-llm-offload/) | Hand heavy drafting and review to ChatGPT web or Gemini web, then validate the output |
-| [natural-writing-style](natural-writing-style/) | Concise human voice for emails, messages and proposals; no AI punctuation tells |
+| [natural-writing-style](natural-writing-style/) | Concise human voice for emails, messages and proposals, without AI punctuation tells |
 
 ## Install a skill into your agent
 
