@@ -25,7 +25,7 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
-  printf 'install.sh: ffmpeg is required. On macOS: brew install ffmpeg. On Debian/Ubuntu: sudo apt install ffmpeg. On Windows: winget install FFmpeg or choco install ffmpeg. This script and the CLIs are tested on macOS and Linux only.\n' >&2
+  printf 'install.sh: ffmpeg is required. On macOS: brew install ffmpeg. On Debian/Ubuntu: sudo apt install ffmpeg.\n' >&2
   exit 1
 fi
 
@@ -51,10 +51,10 @@ else
   python -m pip install "torch>=2.2"
 fi
 
-python -m pip install "webrtcvad-wheels>=2.0.14"
-python -m pip install "faster-whisper>=1.1" "librosa>=1.0" "scikit-learn>=1.3" "soundfile>=0.12" "numpy>=1.24"
+python -m pip install "webrtcvad-wheels==2.0.14.post1"
+python -m pip install "faster-whisper==1.2.1" "librosa==1.0.1" "scikit-learn==1.9.1" "soundfile==0.14.0" numpy
 # --no-deps: resemblyzer otherwise tries to build the unmaintained webrtcvad package.
-python -m pip install --no-deps "resemblyzer>=0.1.4"
+python -m pip install --no-deps "resemblyzer==0.1.4"
 
 mkdir -p "${JA_TRANSCRIBE_HOME:-$HOME/.moostack/jamaican-transcription}/output"
 mkdir -p "${JA_TRANSCRIBE_HOME:-$HOME/.moostack/jamaican-transcription}/speakers"

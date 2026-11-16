@@ -1,18 +1,14 @@
 # Install with ./install.sh, not by pip-installing this file alone.
-# Lower bounds are conservative. The pipeline was tested with
-# torch 2.15.0, faster-whisper 1.2.1, librosa 1.0.1, scikit-learn 1.9.1,
-# soundfile 0.14.0, webrtcvad-wheels 2.0.14.post1, resemblyzer 0.1.4
-# and numpy 2.5.5.
-# On Linux, install torch from the official CPU wheel index so pip does
-# not pull a CUDA wheel.
-# Install webrtcvad-wheels before resemblyzer, then install resemblyzer
-# with --no-deps so pip does not try to compile the unmaintained webrtcvad
-# source package.
-faster-whisper>=1.1
+# Torch must come from the CPU index on Linux so pip does not pull a CUDA wheel.
+# Use a range for torch: 2.15.0 exists but requires Python 3.11+, and this
+# bundle supports Python 3.10. Other packages stay on known-good pins.
+# Install webrtcvad-wheels before resemblyzer, then install resemblyzer with
+# --no-deps so pip does not try to compile the unmaintained webrtcvad source package.
+faster-whisper==1.2.1
 torch>=2.2
-librosa>=1.0
-scikit-learn>=1.3
-soundfile>=0.12
-webrtcvad-wheels>=2.0.14
-resemblyzer>=0.1.4
-numpy>=1.24
+librosa==1.0.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+webrtcvad-wheels==2.0.14.post1
+resemblyzer==0.1.4
+numpy
