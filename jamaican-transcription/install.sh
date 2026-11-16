@@ -30,8 +30,8 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 
 py_ver="$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
-python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' || {
-  printf 'install.sh: Python 3.10 or newer is required (found %s).\n' "$py_ver" >&2
+python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 12) else 1)' || {
+  printf 'install.sh: Python 3.12 or newer is required (found %s).\n' "$py_ver" >&2
   exit 1
 }
 
@@ -77,7 +77,6 @@ weights unless you already have them cached, or you place them under
 faster-whisper-large-v3 and faster-whisper-medium (each with model.bin).
 
 On Apple Silicon the pipeline still runs on CPU (int8 CTranslate2), not
-the Neural Engine or MPS. That is slower than a metal build would be,
-but it is the supported path.
+the Neural Engine or MPS. This is the supported path.
 
 HINT

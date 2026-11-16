@@ -15,4 +15,4 @@ There are no scripts to install. Copy this folder into your agent's skill librar
 
 ## Privacy
 
-Do not upload phone numbers, emails, addresses, payment amounts, rates, bank details or private names. Use roles. Confirm the account is not set to train on the chat, and do not change other settings.
+Do not upload phone numbers, emails, addresses, payment amounts, rates, bank details or private names. Use roles. Confirm the account is not set to train on the chat and do not change other settings.

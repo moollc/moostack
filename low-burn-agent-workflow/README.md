@@ -1,6 +1,6 @@
 # Low-burn agent workflow
 
-A short operating skill that combines two ideas: spend the least quota that still gets the result, and pick the fastest honest path before the work starts.
+A short operating skill that combines two ideas: spend the least quota that still gets the result and pick the fastest honest path before the work starts.
 
 There are no scripts to install. Copy this folder into your agent's skill library and load it before multi-step builds, reviews, browser work or delegated runs.
 

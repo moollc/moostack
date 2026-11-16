@@ -12,11 +12,11 @@ This bundle is meant to run on a normal Mac or Linux machine. Paths are configur
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.12 or newer (the pinned `librosa==1.0.1` requires Python 3.12+)
 - ffmpeg on your `PATH` (macOS: `brew install ffmpeg`; Debian/Ubuntu: `sudo apt install ffmpeg`)
 - On Windows, install ffmpeg with `winget install FFmpeg` or `choco install ffmpeg`. WSL is recommended; this bundle is not a native Windows port.
 - Several gigabytes of disk for the Whisper weights on first run (`large-v3` and `medium`)
-- CPU is enough. A few minutes of audio takes a few minutes on a typical laptop CPU.
+- CPU is supported. Runtime varies by CPU, clip length and model; a public performance benchmark is TBC.
 
 ### Apple Silicon
 

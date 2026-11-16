@@ -25,7 +25,7 @@ Copy a bundle folder into your agent's skill library:
 
 Each `SKILL.md` starts with the usual `name` and `description` frontmatter.
 
-For [jamaican-transcription](jamaican-transcription/), also run `./install.sh` once (Python 3.10+ and ffmpeg). That creates its own venv and does not touch other Python environments. See that bundle's README for environment variables and CLI examples.
+For [jamaican-transcription](jamaican-transcription/), also run `./install.sh` once (Python 3.12+ and ffmpeg). That creates its own venv and does not touch other Python environments. See that bundle's README for environment variables and CLI examples.
 
 The other bundles have no install step.
 

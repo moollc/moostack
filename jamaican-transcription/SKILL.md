@@ -15,7 +15,7 @@ A simpler one-pass CLI (`ja-transcribe`) is included for quick notes. Use `ja-tr
 
 ## Setup
 
-Run `install.sh` in this bundle once. It creates its own venv (`.venv` in the bundle, or `$MOOSTACK_VENV`) and does not touch any other Python environment. You need Python 3.10+ and ffmpeg.
+Run `install.sh` in this bundle once. It creates its own venv (`.venv` in the bundle, or `$MOOSTACK_VENV`) and does not touch any other Python environment. You need Python 3.12+ and ffmpeg.
 
 The CLIs live in `scripts/`. Add that folder to `PATH`, or call them by full path. They look for a venv in this order: `$MOOSTACK_VENV`, `$JA_TRANSCRIBE_HOME/.venv`, then the bundle `.venv`.
 
@@ -26,7 +26,7 @@ The pipeline runs on CPU (int8). On Apple Silicon that still works, but it does 
 ## Steps
 
 1. **Collect the files and their context.**
-   - WhatsApp notes typically save as `WhatsApp Ptt YYYY-MM-DD at H.MM.SS AM|PM.ogg`. Record the chat, the bubble side (right/green is the account holder, left is the other person) and, in groups, the sender header above the bubble.
+   - WhatsApp notes typically save as `WhatsApp Ptt YYYY-MM-DD at H.MM.SS AM|PM.ogg`. Record the chat, the bubble side (right/outgoing is the account holder, left/incoming is the other person) and, in groups, the sender header above the bubble. Bubble colours can vary with the chat theme.
    - When two notes were sent in the same minute, check the order in the chat; alphabetical filename sorting can put a follow-up clip first.
    - Download media from cloud storage to a local path before running the CLI.
 2. **Check for an existing transcript** next to the file or in the output directory (`<stem>.transcript.md` and `.json`) before running anything. Do not retranscribe complete ones unless asked to force a rerun.
@@ -57,6 +57,6 @@ The pipeline runs on CPU (int8). On Apple Silicon that still works, but it does 
    - If you ever need to run Whisper by hand, first convert to 16 kHz mono PCM: `ffmpeg -y -i in.ogg -ar 16000 -ac 1 -c:a pcm_s16le out.wav`.
 5. **Reconcile and format honestly.**
    - Read `<stem>.transcript.md` and `.json`. Mark unrecoverable words `[unclear]`, low-confidence guesses `[word?]` (or `[word? or "other"]` when the models disagree) and non-speech gaps `[...]`.
-   - Watch for common Whisper traps: "Edna Manley" heard as "Enna Mandi", "PEP classes" as "PE/prep classes", "Claude" as "cloud", and Patois particles (mi, fi, dem, unu, a go, nuh).
+   - Watch for common Whisper traps: "Edna Manley" heard as "Enna Mandi", "PEP classes" as "PE/prep classes", "Claude" as "cloud" and Patois particles (mi, fi, dem, unu, a go, nuh).
    - Check speaker labels against the diarization summary (clusters, median pitch, enrolled match score) and against content (self-introductions, or the speaker naming the group admin in the third person, which means someone else recorded it).
    - When relaying, quote with sender, chat and the note's date and time.

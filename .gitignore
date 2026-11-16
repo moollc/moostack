@@ -15,8 +15,8 @@ outputs/
 transcripts/
 *.transcript.md
 *.transcript.json
-speakers/*
-!speakers/.gitkeep
+**/speakers/*
+!**/speakers/.gitkeep
 
 # Audio and video that may be used as input
 *.ogg

@@ -14,7 +14,7 @@ Apply every rule below to any email, message, proposal, script or document writt
 
 ## 0. Situational structure: purpose and solution first (or solution first), details after
 
-- **Purpose + solution -> details (or solution first -> details):** In general chat and email, lead with the **purpose and solution** (or sometimes **the solution/ask right up front**), and then place the block of supporting or reference details below for the recipient. It is situational depending on the cause, so never bury the purpose or solution under a wall of background details.
+- **Purpose + solution -> details (or solution first -> details):** In general chat and email, lead with the **purpose and solution** (or sometimes **the solution/ask right up front**) and then place the block of supporting or reference details below for the recipient. It is situational depending on the cause, so never bury the purpose or solution under a wall of background details.
 - **When carrying over text the user already edited:** If the user just edited an email or message into their own wording and asks to submit that issue on a website form or another channel, use the verbiage and layout they edited rather than rewriting or condensing their words into a single paragraph.
 
 ## 1. Hard punctuation and formatting rules (immediate AI tells to eliminate)
@@ -23,7 +23,7 @@ Apply every rule below to any email, message, proposal, script or document writt
 
 - Do not use the Oxford/serial comma in lists. Write `A, B and C`. Never put a comma between the last two items before the word `and`.
 - Do not put a comma before `and` in compound sentences. Write `X happened and Y happened`, or split into two sentences: `X happened. Y happened.`
-- Humans rarely type a comma before `and` in everyday emails, messages and proposals. Before finalizing any text, run a check for a comma followed by a space and the word `and`. The result must be zero matches.
+- This house style avoids a comma before `and` in everyday emails, messages and proposals. Before finalizing any text, run a check for a comma followed by a space and the word `and`. The result must be zero matches.
 - Example list fix: `Kingston, Montego Bay, Spanish Town and Mandeville`.
 - Example sentence fix: `The script is still in the planning phase so the guide is only a loose idea.`
 
@@ -45,7 +45,7 @@ Apply every rule below to any email, message, proposal, script or document writt
 
 ## 2. Customer support, vendor and everyday email style
 
-- Lead with the **purpose** (what is happening) and the **solution/question** (what would fix it), or even the solution first, and then drop the block of reference details cleanly below.
+- Lead with the **purpose** (what is happening) and the **solution/question** (what would fix it), or even the solution first and then drop the block of reference details cleanly below.
 - Do not quote back the other person's automated email subject lines or status banners. They already know what their system sends.
 - Drop dramatic AI transitions and stiff corporate demands, such as clauses starting with `"yet it continues to"`, `"even sent me"`, `"Please manually verify and lock in..."` or `"Please confirm once my address and directions have been manually validated across these shipments."`
 - Use natural conversational sentences (including subjectless first-person shorthand where natural) and close the opening section with a direct, human question before listing the details block.
@@ -127,13 +127,13 @@ Thank you,
 
 ## 4. Living skill maintenance
 
-When carrying a message to another channel, use the user's final edited or sent version, not the original assistant draft. Preserve their factual clarifications, including the difference between a folder on a physical disk and a folder in the cloud, and remaining working time versus total working time. Never add a cloud-folder link merely because its folder name matches a physical folder.
+When carrying a message to another channel, use the user's final edited or sent version, not the original assistant draft. Preserve their factual clarifications, including the difference between a folder on a physical disk and a folder in the cloud and remaining working time versus total working time. Never add a cloud-folder link merely because its folder name matches a physical folder.
 
 Whenever the user edits a draft email or message, or edits a document before sending:
 
 1. Diff the initial draft against the user's edited version.
 2. Identify what the user cut, simplified, reworded or restructured.
-3. Update this skill, plus any local style guide your agent uses, so later sessions keep the preference.
+3. If the host has an approved memory or style-preference mechanism, record the stable preference there. Otherwise keep it in the current task notes. Do not rewrite installed skill files automatically.
 
 ## 5. Pre-send checklist
 

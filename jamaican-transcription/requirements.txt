@@ -1,7 +1,8 @@
 # Install with ./install.sh, not by pip-installing this file alone.
 # Torch must come from the CPU index on Linux so pip does not pull a CUDA wheel.
-# Use a range for torch: 2.15.0 exists but requires Python 3.11+, and this
-# bundle supports Python 3.10. Other packages stay on known-good pins.
+# Use a range for torch so pip can resolve a compatible build.
+# Python 3.12+ is required because the pinned librosa 1.0.1 requires it.
+# Other packages stay on known-good pins.
 # Install webrtcvad-wheels before resemblyzer, then install resemblyzer with
 # --no-deps so pip does not try to compile the unmaintained webrtcvad source package.
 faster-whisper==1.2.1

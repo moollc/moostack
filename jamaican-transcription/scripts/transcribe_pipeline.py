@@ -24,6 +24,8 @@ from common import (
     load_wav_f32,
     log,
     format_generated_at,
+    is_complete_transcript,
+    load_json,
     segments_to_jsonable,
     to_wav16,
 )
@@ -209,6 +211,21 @@ def process_file(
     stem = source.stem
     md_path = output_dir / f"{stem}.transcript.md"
     json_path = output_dir / f"{stem}.transcript.json"
+
+    if is_complete_transcript(md_path, json_path):
+        existing_doc = load_json(json_path)
+        existing_source = str(existing_doc.get("source") or "").strip()
+        same_source = False
+        if existing_source:
+            try:
+                same_source = Path(existing_source).expanduser().resolve() == source
+            except Exception:
+                same_source = False
+        if not same_source:
+            raise FileExistsError(
+                f"output collision for {source.name}: {md_path.name} and {json_path.name} "
+                "already belong to a different source. Use a separate --output-dir or rename one input."
+            )
 
     if not args.force:
         existing = existing_transcript_paths(source, output_dir)

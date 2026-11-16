@@ -33,7 +33,7 @@ A linked desktop session, especially from a cloud or data-centre IP, is not the 
 
 ## 1. Read receipts (zoom, never guess)
 
-The sidebar and a normal 1280x800 screenshot flatten ticks, so a double blue tick can look like grey ticks.
+At normal zoom or in a small screenshot, ticks can be hard to distinguish, so a double blue tick can look like grey ticks.
 
 1. Zoom the browser to 150 to 200% (`Ctrl` + `+`, or `Cmd` + `+` on macOS) or crop the bottom-right corner of the outgoing bubble before saying a message is unread, delivered or read.
    - One grey tick: sent, not delivered.
@@ -46,7 +46,7 @@ The sidebar and a normal 1280x800 screenshot flatten ticks, so a double blue tic
 
 Never infer who sent a message from text alone.
 
-- The account holder's messages sit on the **right** (green bubble) with ticks in the bottom-right corner. The contact's messages sit on the **left** (white or dark-grey bubble) with no ticks. Use at least two visual signals: bubble side plus ticks, bubble colour or the bubble tail.
+- The account holder's messages sit on the **right** with ticks in the bottom-right corner. The contact's messages sit on the **left** with no ticks. Bubble colours can vary with chat themes. Use at least two visual signals: bubble side plus ticks, bubble colour when distinct or the bubble tail.
 - In the chat list, "You:" or a tick before the preview means the last message was the account holder's.
 - Separate quoted replies from the new message body: write the quote as `(Replying to: "...")` so a quote of the account holder's own words is never read as the contact's.
 - For every reported message, state who sent it (bubble side in 1:1 chats; the sender name header in groups, never the chat name or the previous bubble's sender) and who it was addressed to (the account holder, or another member through a quoted reply or @mention). Quote it word for word and keep any interpretation separate and labelled.
@@ -109,9 +109,9 @@ When the recipients share a group (class, crew, project), propose one group post
 7. **Link previews (when a send is approved).** After pasting a link, wait for the preview card (up to about 15 to 20 s) before sending. If none appears after that, sending without it is fine.
 8. **Fixing a sent message (only with the user's OK for the correction).** Hover the bubble, open `v`, choose **Edit**, replace the text and save. Edits only work for about 15 minutes, so act at once. If Edit is unavailable, ask the user before using **Delete for everyone** (never "Delete for me") and then send the corrected text fresh. Never fix by reposting a second copy.
 9. **Group mentions (when a send is approved).** Every person named in a group post must be a real @mention picked from the member popup (type @ plus the first letters, then click the member). Check each mention is highlighted before sending.
-10. **Videos of 100 MB or less must be attached as videos, not documents.** Check the source file size before attaching. For every video at or below 100 MB, use WhatsApp's video/media attachment flow so it appears as a playable video rather than a generic document. Verify the attachment type in the compose preview before staging or sending. Do not choose Document merely to avoid recompression. If the video attachment fails, report the actual error before changing attachment type. Never resend or replace an already sent document without the user's approval for that correction.
+10. **For videos of 100 MB or less, use the video/media attachment flow first, not Document.** Check the source file size before attaching. WhatsApp can apply a lower default video limit on slower connections, so a file under 100 MB is not guaranteed to attach as video. Verify the attachment type in the compose preview before staging or sending. Do not choose Document merely to avoid recompression. If the video attachment fails, report the actual error before changing attachment type. Never resend or replace an already sent document without the user's approval for that correction.
 11. **File downloaded media.** Don't leave voice notes and documents loose in Downloads if you will need them again. Move each file into a dated inbox such as `whatsapp_inbox/<YYYY-MM-DD>/<Chat Name>/` (date of the sweep, in the user's timezone) and save a short `chat.md` there with the relevant messages quoted word for word with sender and time. Transcribe voice notes and videos with the `jamaican-transcription` bundle (or your usual transcriber). Extract text from images and PDFs when that helps the review. Read those outputs instead of reprocessing media. Mark failed or rate-limited items clearly so a later pass can retry them.
-12. **Still images, PDFs and other files where quality matters** (official documents, invoices, artwork, contracts) must be attached as Document, not as a compressed photo, so WhatsApp does not downgrade them. Videos of 100 MB or less still follow rule 10 and stay as videos.
+12. **Still images, PDFs and other files where quality matters** (official documents, invoices, artwork, contracts) must be attached as Document, not as a compressed photo, so WhatsApp does not downgrade them. Videos of 100 MB or less still follow rule 10: use the video/media flow first and only change attachment type after reporting an actual attachment error.
 
 ## 5. Phone number and country-code formatting
 

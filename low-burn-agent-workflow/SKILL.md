@@ -3,7 +3,7 @@ name: low-burn-agent-workflow
 description: >-
   Use before any non-trivial or multi-step task (builds, revisions, reviews,
   browser work, delegated runs) to pick the fastest cost-effective path, use
-  the lightest worker first, and skip heavy process when a shorter one reaches
+  the lightest worker first and skip heavy process when a shorter one reaches
   the same result.
 ---
 
