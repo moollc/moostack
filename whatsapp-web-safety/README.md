@@ -23,5 +23,9 @@ A linked WhatsApp Web session often runs from a desktop, office or cloud IP, whi
 - Caribbean and international phone-number formatting (trunk zeros, NANP vs `+58` / `+234` / `+509`)
 - When not to move a personal number onto the Business App
 - A draft-approval flow so nothing is sent until the user signs off on the exact text
+- Writing drafts in the user's own voice, short and purpose first
+- A step-by-step approved send with attachments, a final recipient-header check and real group @mentions
+- A self-chat check on reviews, a visual check of screenshots before reporting and sweep checkpoints so old messages aren't re-reviewed
+- Failure modes: QR relink, "Use Here", syncing banners and stuck sends
 
-When you launch a browser session against WhatsApp, include sections 1 to 4 of the skill plus the human-paced dispatch rules in the brief.
+When you launch a browser session against WhatsApp, include sections 1 to 4 and 8 of the skill plus the human-paced dispatch rules in the brief.

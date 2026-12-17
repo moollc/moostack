@@ -46,7 +46,7 @@ DEFAULT_PROMPT = (
     "Jamaican English and Patois conversation. "
     "Common words: wah gwaan, mi, yuh, nuh, deh, gyal, bredda, unu, fi, dem, a go, "
     "nuh true, suh, likkle, dun, cyan, fi real. "
-    "Names and places: Kingston, St. Andrew, Stony Hill, Constant Spring, "
+    "Names and places: Kingston, St. Andrew, Saint Ann, Saint James, "
     "Montego Bay, Hanover, Spanish Town, Portmore, Ocho Rios, Negril, "
     "Mandeville, May Pen, Edna Manley, PEP, JMD, US dollars."
 )

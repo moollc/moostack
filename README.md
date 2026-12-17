@@ -16,6 +16,19 @@ These started as working habits from production use and were rewritten so they t
 | [low-burn-agent-workflow](low-burn-agent-workflow/) | Spend the least quota that still gets the result and pick the fastest honest path first |
 | [web-llm-offload](web-llm-offload/) | Hand heavy drafting and review to ChatGPT web or Gemini web, then validate the output |
 | [natural-writing-style](natural-writing-style/) | Concise human voice for emails, messages and proposals, without AI punctuation tells |
+| [skill-quality-standard](skill-quality-standard/) | The bar every saved skill must meet so another model can run it cold |
+| [daily-process-improvement](daily-process-improvement/) | Turn verified friction into the smallest lasting fix, once a day |
+| [repo-check-workflow](repo-check-workflow/) | Fix bugs safely: one tree, one check command, a regression test per bug |
+| [repo-commit-style](repo-commit-style/) | Lowercase outcome-style commits, plain comments and clean user-facing repos |
+| [parallel-model-lanes](parallel-model-lanes/) | Run batch work across providers: one job per provider, right model per pass |
+| [free-model-offload](free-model-offload/) | Send drafts to free models without leaking personal data |
+| [upward-email-voice](upward-email-voice/) | Write to someone senior: humble message, formal document |
+| [event-rundown-alignment](event-rundown-alignment/) | Build and check a run of show against the program, invites and media |
+| [live-production-gear-list](live-production-gear-list/) | Gear lists per supplier for livestreams, plus the venue internet check |
+| [cinematic-storyboard-frames](cinematic-storyboard-frames/) | Believable storyboard frames, one at a time, with contact sheets |
+| [deck-copy-writing](deck-copy-writing/) | Pitch deck copy that matches the proposal, plus a publish check for the link |
+| [ui-ux-design-review](ui-ux-design-review/) | Design rules and a screenshot checklist for small apps and graphics |
+| [invoice-layout-design](invoice-layout-design/) | Settled layout rules for invoices and money tables |
 
 ## Install
 

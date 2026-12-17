@@ -13,6 +13,14 @@ Works with: any agent. No special computer or browser required.
 
 Before starting work that could take more than a couple of tool rounds, choose the **fastest cost-effective path** that still gets the right result. Ask once, silently: *Should this take this many steps, sessions, or minutes?* If not, cut the path. Prefer fewer tools and shorter passes. Do **not** abandon the right tool for a hacky shortcut. Use the right tool **effectively** (tight steps, no wander).
 
+## Route check (before every task)
+
+Name the realistic routes: doing it inline, a web model (ChatGPT, Gemini) doing the build, the product tool or a connector. Pick by **effectiveness first, cost second**: which route gives the best result for this job, then which of the equally good routes costs the least. Say the pick and the reason in one line in the plan.
+
+- Web models win on heavy reading, research, long drafting, rebuilds and reviews of whole documents (see `web-llm-offload`).
+- Doing it inline wins on a short look, private reads with your own connectors and anything where prep costs more than the job.
+- If the user has connected a web model to their cloud drive, put the original files there and point the model at them. Don't flatten them to text first; that throws away layout.
+
 ## Low-burn habits
 
 1. **Batch feedback.** Collect every requested change and apply them in one revision pass. If the user is still giving notes, ask whether more are coming before starting a heavy pass.
@@ -48,3 +56,19 @@ Before starting work that could take more than a couple of tool rounds, choose t
 ## When a job is already running long
 
 Steer to the shortest remaining finish on the **same** right tool, or stop wasteful side paths. Do not swap tools mid-flight just to feel faster if the user named the tool.
+
+## Exhaust every source before reporting back
+
+A short path is only efficient if it reaches the real answer. Before telling the user a detail is missing, unknown or not on file, or asking them for it, search every source you can reach yourself: memory and past conversations, email, the relevant chat apps, the calendar, the cloud drive, local notes and handoff files and the connected tools.
+
+- Say something is missing only after all of them come up empty, and name what you checked.
+- Never hand back a partial result with a question you could have answered yourself.
+
+## Surface related wins
+
+While working, watch for nearby things that would clearly help the user: a published resource that already covers what is being built, a free signup or benefit they qualify for, a gap in their own setup, an asset they may not be using or a deadline the task touches.
+
+- Check it quickly before mentioning it: one short lookup, not a side project.
+- Bring it up in one or two plain sentences next to the main result, with the fact and a suggested next step.
+- Offer, don't act: anything that spends money, contacts someone or changes accounts waits for a yes.
+- Skip noise. Mention it only if it is real, specific and useful now or soon.

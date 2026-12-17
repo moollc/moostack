@@ -18,6 +18,20 @@ Apply every rule below to any email, message, proposal, script or document writt
 
 - **Purpose + solution -> details (or solution first -> details):** In general chat and email, lead with the **purpose and solution** (or sometimes **the solution/ask right up front**) and then place the block of supporting or reference details below for the recipient. It is situational depending on the cause, so never bury the purpose or solution under a wall of background details.
 - **When carrying over text the user already edited:** If the user just edited an email or message into their own wording and asks to submit that issue on a website form or another channel, use the verbiage and layout they edited rather than rewriting or condensing their words into a single paragraph.
+- **When the user does not understand a recommendation:** Stop explaining in prose. Lay the recommendation or comparison out as short tables or charts with a one-line plain summary on top so the choice is obvious at a glance.
+
+- **Mid-conversation messages (chat dialogue):** Treat a message in an ongoing thread as the next line in a conversation, not a fresh letter.
+  - Don't re-confirm what was already agreed (if they asked "could you do Monday?" and the user said "good", the next message doesn't say "Monday good" again).
+  - No name, greeting or sign-off when the chat is already going that day.
+  - One main ask per message. Leave out anything the other person can work out from the ask itself (if the choice is "in person or online", they know online means sharing the file, so don't spell out delivery or logistics).
+  - Add a short qualifier when part of the message only applies to one option (for example "But thats for in person.") instead of explaining it at length.
+  - Keep the user's casual spelling and contractions ("wanna", "thats"). Don't polish them in drafts.
+  - Drop the person's name at the start of the message and open with the ask itself. Keep it as short as the user would type it.
+  - Ask directly when everyone involved is already on the thread, email chain or group. Leave out validation lines such as "[Person] said you might be able to help" or "[Person] suggested I ask". Add one only when the person who suggested it is not on the thread.
+  - Shared context across people: when the recipient already knows the situation (through a relative, coworker or another chat that is already handling it), do not restate it. Send only the new fact and, if useful, the goal. Example. Too literal: "[Contact] is meeting [Colleague] tomorrow to go over the draft they already discussed." Human: "Can [Contact] send the updated draft after tomorrow's meeting?"
+  - Group chats already in conversation: no name at the start, even when replying to one person's question. Just answer: "That time works for me."
+  - Refer to people the way the user does (nicknames, initials, family titles), never the way the other person does. Check what you know about how the user addresses each person before drafting.
+  - Example. Draft that was too much: "[Name], Tuesday works. Do you want to meet in person or go over it online? Either way I wanna walk you through the draft on screen, so you can give notes as we go. Just have the file open on your side. Send me your comments before the weekend if you can, I'm away Fri to Sun." What the user actually sent: "Do you want to meet in person or go over it online? Either way I wanna walk you through the draft on screen. Just have the file open on your side. But thats for in person."
 
 ## 1. Hard punctuation and formatting rules (immediate AI tells to eliminate)
 
@@ -26,7 +40,7 @@ Apply every rule below to any email, message, proposal, script or document writt
 - Do not use the Oxford/serial comma in lists. Write `A, B and C`. Never put a comma between the last two items before the word `and`.
 - Do not put a comma before `and` in compound sentences. Write `X happened and Y happened`, or split into two sentences: `X happened. Y happened.`
 - This house style avoids a comma before `and` in everyday emails, messages and proposals. Before finalizing any text, run a check for a comma followed by a space and the word `and`. The result must be zero matches.
-- Example list fix: `Kingston, Montego Bay, Spanish Town and Mandeville`.
+- Example list fix: `Austin, Dallas, Houston and Denver`.
 - Example sentence fix: `The script is still in the planning phase so the guide is only a loose idea.`
 
 ### Never use em-dashes or en-dashes
@@ -91,6 +105,31 @@ Thank you,
 [Name]
 ```
 
+### Scheduling on-location meetings with clients and partners
+
+When asking someone to join a shoot or meet on set, keep it short and flexible:
+- Drop details the thread already covers. If the date is already confirmed in the thread, the weekday alone is enough (`on Tuesday`, not `on Tuesday, Nov 24 at 11:30 AM`).
+- Give a time window, not an exact minute, because shoot days move (`about 11 to 12 PM at the end of our morning shoot`, not `at 11:30 AM`).
+- Cut selling lines (for example saying the person would also get to see the team at work) and promises of later follow-up (`I'll share the exact meeting spot once...`). Say the ask, the window and the length, then stop.
+- Before (AI): `Could [Contact] meet us at the [Partner] shoot in [Town] on Tuesday, Nov 24 at 11:30 AM? That's at the end of our morning shoot, so they'd also see the team at work. I'll share the exact meeting spot once [Partner] sends it.`
+- After (Human): `Could [Contact] meet us at the [Partner] shoot in [Town] on Tuesday. We'll be ready for you at about 11 to 12 PM at the end of our morning shoot. The interview will take about 30 minutes.`
+- Logistics stay human too: when the user would rather not make a separate trip, offer to meet at a shoot or visit that is already planned instead of at the other person's office.
+
+### Proof-of-payment emails to creditors
+
+- Attach the receipt that shows the payment landing in the creditor's account (card or loan account number, amount, date). Check the amount in the email matches that receipt exactly; never use a figure from a different transfer.
+- Keep it to the one line and no closing word: `Attached is the receipt for the [month] payment of $[amount] made on [weekday], [date].` The mail signature is added automatically.
+
+### Replies to creditors, collectors and vendors mid-thread
+
+The other side already knows the terms they offered and the history of the account. Write the user's reply as the next short line in that thread.
+- Don't restate their offer back to them. When accepting, "I accept." is enough; drop the amount, deadline and reference they just gave.
+- Make asks plainly and directly ("Send me the [letter] with the payment details."). Skip "Please" and "Could you" padding.
+- Never frame the user as new to the account or the process when they have been dealing with it. Ask only the one thing still unclear.
+- Keep a clarifying question to the single core point and drop extra qualifiers that repeat the same point again.
+- Before (AI): `Thanks for explaining on the call. I accept the offer of $[amount] to be paid by [date]. Please send me the written confirmation with the payment details.`
+- After (Human): `Thanks for explaining on the call. I accept. Send me the written confirmation with the payment details.`
+
 ## 3. Proposal and production document style
 
 ### Everyday words over consultant or production jargon
@@ -108,19 +147,19 @@ Thank you,
 ### Stop repeating the dollar figure or "hard cap" in every heading and paragraph
 
 - Once the budget and cap are stated in the Executive Summary and Budget table, refer simply to `within scope` or `within the budget` rather than repeating the figure or `(hard cap)` in every section.
-- Before (AI): `## 5. Lean Budget (Ref: JOB-20261006) & Payment Terms` / `### 4.3 Items Outside the Streamlined $X Scope` / `8 edit days (hard cap)` / `To keep the production within the $X scope`
+- Before (AI): `## 5. Lean Budget (Ref: JOB-YYYYMMDD) & Payment Terms` / `### 4.3 Items Outside the Streamlined $X Scope` / `8 edit days (hard cap)` / `To keep the production within the $X scope`
 - After (Human): `## 5. Budget & Payment Terms` / `### 4.3 Items Outside the Streamlined Scope` / `8 edit days` / `To keep the production within scope`
 
 ### Collaborative, non-defensive framing (never lay blame or recite price-cut history)
 
 - Do not list historical higher quotes or sound like you are blaming the client for reducing the budget. Frame scope changes as adapting to fit a reduced budget while preserving quality.
 - Before (AI): a paragraph that walks through earlier talks about a larger, full-scale production, then stresses how much smaller the new figure is compared with the original concept.
-- After (Human): `Following initial discussions around a larger scale production, the scope was refined specifically to fit within a reduced budget. It is now a considerably more compact concept, while keeping community voices and visual quality.`
+- After (Human): `Following initial discussions around a larger scale production, the scope was refined specifically to fit within a reduced budget. It is now a considerably more compact concept, while keeping the original voices and visual quality.`
 - Also delete repetitive summary paragraphs that re-justify how the budget works right after the budget table itself.
 
 ### Drop unnecessary bold rhetorical lead-ins at the start of paragraphs
 
-- Avoid starting paragraphs with bold labels like `**Why 70%.**`, `**Why 30% on delivery.**`, `**Why a lean production works.**`, `**Hard deadline.**` or `**Sequencing note.**`. When the first sentence is clear on its own, start directly with the sentence.
+- Avoid starting paragraphs with bold labels like `**Why this amount.**`, `**Why payment on delivery.**`, `**Why a lean production works.**`, `**Hard deadline.**` or `**Sequencing note.**`. When the first sentence is clear on its own, start directly with the sentence.
 
 ### Neutral, flexible phrasing on client dependencies and dates
 
@@ -146,3 +185,7 @@ Whenever the user edits a draft email or message, or edits a document before sen
 - No quoted automated banners, no dramatic transitions, no imperative closers in support emails.
 - No repeated budget figures, "hard cap" labels or bold rhetorical lead-ins in proposals.
 - Everyday words (`grouping`, `compact`, `past and current states`).
+- If the user says they do not understand a recommendation, replace prose with short tables or charts plus a one-line plain summary.
+- Ongoing chats: no re-confirming what was agreed, no restating context the recipient already has, no name at the start of a group chat that is already going.
+- Meeting asks: no repeated dates the thread already has, a time window instead of an exact time, no selling lines or promised follow-ups.
+- Mid-thread replies to creditors and vendors: no restated offer terms, direct asks without "Please", no beginner framing.
