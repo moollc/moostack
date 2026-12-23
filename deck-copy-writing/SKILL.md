@@ -11,7 +11,7 @@ description: >-
 
 Works with: any agent that writes or builds slides (HTML decks or slide apps).
 
-The design can be right and the deck still fail if the words read templated, or if the shared link looks unfinished. Run this on every slide before the user sees it, and run section 6 before the FIRST push or share, never after.
+The design can be right and the deck still fail if the words read templated, or if the shared link looks unfinished. Run this on every slide before the user sees it and run section 6 before the FIRST push or share, never after.
 
 ## Rules
 

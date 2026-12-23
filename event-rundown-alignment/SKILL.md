@@ -36,7 +36,7 @@ Works with: an agent with access to the user's mail, cloud drive and a spreadshe
    - Questions columns: Priority, When it hits, Question, Why it matters, Source, Status.
    - Sources columns: Item, What it is, Link or location.
 4. **Write the rows.** Store times as 12-hour text such as `7:00 PM` so they never turn into date serials. Sort by day then time. Type is Session, Item or Proposed. Mark added rows (load-in, tests, wrap) as Proposed and highlight them.
-5. **Add a load-in row** before the first session even when the program has none, and flag who carries client-owned gear and when.
+5. **Add a load-in row** before the first session even when the program has none and flag who carries client-owned gear and when.
 6. **Cross-check content** and log each finding in Notes and Questions:
    - client-stated end times against the program;
    - each deck's slot and content (wrong year or version, placeholders);
@@ -50,7 +50,7 @@ Works with: an agent with access to the user's mail, cloud drive and a spreadshe
    1. Search mail, WhatsApp and files shared with the owner for every version sent directly to them, not only the team folder. Ceremonial items (anthem and similar) often exist in several versions from different senders.
    2. Link the chosen version as the main link and the others as Link 2, 3 and 4.
    3. The link must point at the actual media file, or a YouTube link when there is no file, never a folder or a note.
-   4. For YouTube, first search mail and the drive for `youtube.com` or `youtu.be` links someone already sent. Search YouTube yourself only when nobody referenced one, and say in the next column who referenced it or that you chose it.
+   4. For YouTube, first search mail and the drive for `youtube.com` or `youtu.be` links someone already sent. Search YouTube yourself only when nobody referenced one and say in the next column who referenced it or that you chose it.
    5. Late items (for example a file that arrives on the day and covers only one part of a combined segment): link that file, name the presenter and keep MISSING for the other parts in the same row.
    6. Write links as rich text links, one label per link (in Google Sheets: a batch update with text format runs that carry a link uri). Never bare URLs and never several URLs in one HYPERLINK formula. Status wording goes in Notes, never in the cue cell.
 8. **Format:**

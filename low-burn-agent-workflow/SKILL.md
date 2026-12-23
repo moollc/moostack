@@ -61,7 +61,7 @@ Steer to the shortest remaining finish on the **same** right tool, or stop waste
 
 A short path is only efficient if it reaches the real answer. Before telling the user a detail is missing, unknown or not on file, or asking them for it, search every source you can reach yourself: memory and past conversations, email, the relevant chat apps, the calendar, the cloud drive, local notes and handoff files and the connected tools.
 
-- Say something is missing only after all of them come up empty, and name what you checked.
+- Say something is missing only after all of them come up empty and name what you checked.
 - Never hand back a partial result with a question you could have answered yourself.
 
 ## Surface related wins

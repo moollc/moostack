@@ -48,7 +48,7 @@ A skill is a working playbook another model will follow cold, with no memory of 
    - Dashes (if your house style bans them): `rg -n "[\x{2013}\x{2014}]" SKILL.md` must return nothing.
    - Identifiers: `rg -n "[0-9]{6,}|@[a-z]" SKILL.md` plus a read for names and money amounts; replace hits with placeholders unless they are generic (URLs of public sites, the sender address of system mail).
    - Cross-references: every skill named must exist in the library.
-   - Identifying phrasing: read every example and quoted line in full, as an outsider who does not know the user, and ask whether its scenario, wording or details point to a real person, place, client or event. Replace anything that does, especially before publishing to a public repo.
+   - Identifying phrasing: read every example and quoted line in full, as an outsider who does not know the user and ask whether its scenario, wording or details point to a real person, place, client or event. Replace anything that does, especially before publishing to a public repo.
 3. Lint before syncing: if you have a skill linter, run it on every edited skill, fix every finding and rerun. Only sync or push a skill once the linter reports it clean.
 4. If you keep more than one copy (local, cloud drive, a repo), sync the full file to every copy.
 5. Tell the user in one line what changed.

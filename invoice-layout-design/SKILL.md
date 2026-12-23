@@ -57,7 +57,7 @@ The document rendered on screen and as a PDF (for example headless Chrome `Page.
 
 ### Currency
 
-- **One currency per document.** Say it once, clearly: in the header or the Amount column header ("Amount (USD)"), and on the Total row.
+- **One currency per document.** Say it once, clearly: in the header or the Amount column header ("Amount (USD)") and on the Total row.
 - Use the symbol on the Total and Amount due. Inside line items, either put the symbol on every amount or on none. Never mix the two.
 - Symbols like `$` are ambiguous. Show the ISO code at least once whenever the client could be abroad, or when the symbol is shared by several currencies (`currencyDisplay: 'code'`, or "Total due (USD)").
 - Follow the locale for symbol position and separators (`€1.234,56` vs `$1,234.56`). Don't hand-roll this.
@@ -87,7 +87,7 @@ Rules:
 
 ### Grids, rules and whitespace
 
-- Start with no borders. Add only horizontal rules, and only where they help: under the header row, above subtotal, above total. Cut vertical lines and full cell grids.
+- Start with no borders. Add only horizontal rules and only where they help: under the header row, above subtotal, above total. Cut vertical lines and full cell grids.
 - Use cell padding, not lines, to separate rows.
 - Give columns fixed widths: Description is flexible; number columns are sized to their widest realistic value, for example `9,999,999.00`.
 - Size the totals block to match the numeric columns (usually Rate plus Amount), anchored to the right edge.
@@ -126,7 +126,7 @@ Rules:
 
 ### Accessibility
 
-- Text contrast at least 4.5:1 (WCAG 2.2 AA), and at least 3:1 for large text and for meaningful rules or borders. Muted labels still pass 4.5:1. Light gray (#999 on white) fails.
+- Text contrast at least 4.5:1 (WCAG 2.2 AA) and at least 3:1 for large text and for meaningful rules or borders. Muted labels still pass 4.5:1. Light gray (#999 on white) fails.
 - Use a real `<table>` with `<th scope="col">` (and `scope="row"` for totals labels), plus a `<caption>` or aria-label.
 - Never use color alone to show status (paid, overdue) or negatives.
 
@@ -152,7 +152,7 @@ Look at the actual rendered pixels, not the code. Zoom in on the totals block.
 - [ ] Do the line items add up exactly to the subtotal? Subtotal plus adjustments to the total? Total minus payments to the amount due? Check the arithmetic.
 - [ ] Are negatives obvious without color?
 - [ ] Is Amount due the most prominent figure, with a clear label and the due date near it?
-- [ ] No duplicate bold totals, and rule weight follows subtotal < total?
+- [ ] No duplicate bold totals and rule weight follows subtotal < total?
 - [ ] Is each label in the totals block close to its value?
 - [ ] Are the gaps between rows even and on the spacing scale?
 - [ ] No text clipped or overflowing (test a long description, a 9-digit amount and a long client name)?

@@ -15,7 +15,7 @@ There are no scripts to install. Copy this folder into your agent's skill librar
 - Proposal tone: everyday words, no spec-sheet padding, don't repeat the budget figure in every heading, no blame for a reduced scope
 - A short living-maintenance loop so later sessions keep the user's edits
 - Ongoing chat messages read as the next line in the conversation: no re-confirming, no restating shared context, no name at the start of a group chat already going
-- Short meeting asks with a time window, and short mid-thread replies to creditors and vendors
+- Short meeting asks with a time window and short mid-thread replies to creditors and vendors
 - Short tables or charts with a one-line summary when the user does not understand a recommendation
 
 This bundle is a general writing style. Client names, rates and tracking numbers in the examples are placeholders.

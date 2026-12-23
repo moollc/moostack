@@ -3,7 +3,7 @@ name: live-production-gear-list
 description: >-
   Use when building, splitting or checking an equipment list for a live
   stream or live production (single or multi cam, switcher, venue internet),
-  especially one going out on WhatsApp to crew or gear suppliers, and when
+  especially one going out on WhatsApp to crew or gear suppliers and when
   confirming venue Wi-Fi, wired internet or setup time with a venue IT
   contact.
 ---

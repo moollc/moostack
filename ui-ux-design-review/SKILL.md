@@ -119,7 +119,7 @@ Design every view in all of these states, not only the happy path:
 
 ## 6. Accessibility (minimum bar: WCAG 2.2 AA)
 
-- Text contrast at least 4.5:1, and at least 3:1 for large text. UI boundaries (input borders, focus rings, meaningful icons) at least 3:1 against what's next to them.
+- Text contrast at least 4.5:1 and at least 3:1 for large text. UI boundaries (input borders, focus rings, meaningful icons) at least 3:1 against what's next to them.
 - **Visible focus ring** on every interactive element (`:focus-visible`). Never `outline: none` without a replacement.
 - Semantic HTML first: `button` for actions, `a` for navigation, `label for`, headings in order, landmarks (`header`, `nav`, `main`).
 - Icon-only buttons have an `aria-label`. Images have alt text (empty alt for decorative ones).
