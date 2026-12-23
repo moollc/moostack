@@ -1,0 +1,263 @@
+name: push guard
+
+# One shared check that every repo calls on each push. It reads only the commits a push adds, never old history,
+# and fails the run when a push breaks the owner's git rules. Callers add .github/workflows/push-guard.yml (see push-guard/README.md).
+#
+# Rules, the same ones the owner's local git hooks enforce:
+#   1 identity   author and committer emails must be the moollc GitHub noreply address (or GitHub's own)
+#   2 AI credit  no Co-authored-by lines for AI tools, no Claude-Session lines, no "Generated with" lines
+#   3 message    one line, lowercase, commas only, no "and", no dev words, no file names, no version numbers
+#   4 files      no junk or key files, error over 50 MB, warning over 5 MB
+#   5 secrets    no key or token shaped text in added lines
+#   6 personal   no personal names or paths in added lines or file paths (patterns come from a secret):
+#                error on a public repo, warning on a private one
+#   7 branches   public repos take the default branch only, private repos may add branches
+#   8 history    a force push is flagged
+
+on:
+  workflow_call:
+    inputs:
+      allow-words:
+        description: "Comma list of banned commit words this repo allows (empty: the full ban applies)"
+        type: string
+        default: ""
+      extra-allowed-emails:
+        description: "Comma list of extra commit emails this repo allows"
+        type: string
+        default: ""
+    secrets:
+      personal-patterns:
+        description: "One extended regex per line for personal names and paths. Missing: that check is skipped."
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check what this push adds
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          REF: ${{ github.ref }}
+          CREATED: ${{ github.event.created }}
+          DELETED: ${{ github.event.deleted }}
+          FORCED: ${{ github.event.forced }}
+          EVENT: ${{ github.event_name }}
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          ALLOW_WORDS: ${{ inputs.allow-words }}
+          EXTRA_EMAILS: ${{ inputs.extra-allowed-emails }}
+          PERSONAL_PATTERNS: ${{ secrets.personal-patterns }}
+        run: |
+          python3 - <<'GUARD'
+          # --- guard start ---
+          import os, re, subprocess, sys
+
+          ZERO = "0" * 40
+          errors, warns = [], []
+
+
+          def git(*args):
+              return subprocess.run(["git", *args], capture_output=True, text=True, errors="replace").stdout
+
+
+          def err(msg, sha=""):
+              errors.append(msg)
+              print("::error::%s%s" % (sha[:8] + " " if sha else "", msg))
+
+
+          def warn(msg, sha=""):
+              warns.append(msg)
+              print("::warning::%s%s" % (sha[:8] + " " if sha else "", msg))
+
+
+          env = os.environ.get
+          before, after, ref = env("BEFORE", ""), env("AFTER", ""), env("REF", "")
+          public = env("VISIBILITY", "").lower() == "public"
+          default_branch = env("DEFAULT_BRANCH", "main") or "main"
+
+          # ---- rules (personal names and paths come from the secret, never from this file)
+          ALLOWED_EMAILS = [
+              r"135183296\+moollc@users\.noreply\.github\.com",
+              r"moollc@users\.noreply\.github\.com",
+              r"noreply@github\.com",
+          ] + [re.escape(e.strip()) for e in env("EXTRA_EMAILS", "").split(",") if e.strip()]
+          AI_CREDIT = [
+              r"co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt|codex|copilot|gemini|cursor|grok)",
+              r"claude-session:",
+              r"generated (with|by) \[?(claude|chatgpt|codex|copilot|gemini|cursor|grok)",
+          ]
+          PATHS = [
+              r"(^|/)(\.DS_Store|node_modules|__pycache__|terminals|mcps|runs|target)(/|$)",
+              r"\.before-",
+              r"(^|/)\.env($|\.local|\.production|\.development)",
+              r"\.(pem|key|p12|pfx|bundle|pyc)$",
+              r"(^|/)id_(rsa|ed25519|ecdsa)",
+          ]
+          SECRETS = [
+              r"AKIA[0-9A-Z]{16}",
+              r"gh[pousr]_[A-Za-z0-9]{30,}",
+              r"github_pat_[A-Za-z0-9_]{20,}",
+              r"sk-[A-Za-z0-9_-]{24,}",
+              r"xox[baprs]-[A-Za-z0-9-]{10,}",
+              r"AIza[0-9A-Za-z_-]{35}",
+              r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+              r"(api[_-]?key|secret|token|passwd|password)[\"']?\s*[:=]\s*[\"'][A-Za-z0-9/+_=-]{20,}[\"']",
+          ]
+          PERSONAL = []
+          for line in env("PERSONAL_PATTERNS", "").splitlines():
+              line = line.strip()
+              if not line or line.startswith("#"):
+                  continue
+              if line.startswith("personal: "):
+                  line = line[len("personal: "):]
+              elif re.match(r"^[a-z-]+: ", line):
+                  continue  # a whole patterns file pasted in: only the personal lines count here
+              PERSONAL.append(line)
+
+          # ---- commit message rules
+          MAX_CLAUSES, MAX_MESSAGE_CHARS = 7, 180
+          allowed_words = {w.strip().lower() for w in env("ALLOW_WORDS", "").split(",") if w.strip()}
+          BANNED = [
+              ("feat:", "conventional-commit prefix"), ("fix:", "conventional-commit prefix"),
+              ("chore:", "conventional-commit prefix"), ("refactor:", "conventional-commit prefix"),
+              ("\u2014", "em dash"), ("\u2013", "en dash"), (" and ", "the word 'and' (use a comma)"),
+              ("when you", "process description (state features, not triggers)"), (";", "semicolon (use a comma)"),
+              ("cleanup", "dev event (say what the user gets, not the housekeeping)"),
+              ("clean up", "dev event (say what the user gets, not the housekeeping)"),
+              ("tidy", "dev event"), ("housekeeping", "dev event"), ("dead code", "dev event"), ("lint", "dev event"),
+              ("rename", "dev event unless the user sees the new name"),
+              ("bump", "dev event (version bumps are implicit in a push)"),
+              ("wire up", "dev jargon (state the capability, not the plumbing)"),
+              ("hook up", "dev jargon (state the capability, not the plumbing)"),
+          ]
+
+
+          def message_problems(msg):
+              p = []
+              s = msg.strip()
+              if re.match(r"^(feat|fix|chore|refactor|docs|style|test|perf|build|ci)(\([^)]*\))?!?:", s, re.I):
+                  p.append("conventional-commit prefix, state the feature plainly")
+              if "\n" in s:
+                  p.append("message must be ONE line")
+              low = msg.lower()
+              for bad, why in BANNED:
+                  if bad in low and bad.strip() not in allowed_words:
+                      p.append("contains %s: %r" % (why, bad.strip() or bad))
+              if re.search(r"\bv?\d+\.\d+\b", msg):
+                  p.append("contains a version number (versions belong in code, not the message)")
+              if s and s[0].isupper() and not s.startswith(("AI ", "PO ", "SW ")):
+                  p.append("should be lowercase")
+              if re.search(r"\.(js|html|css|json|md|ps1|bat)\b", low):
+                  p.append("names a file (state features, not files)")
+              if len([c for c in msg.split(",") if c.strip()]) > MAX_CLAUSES:
+                  p.append("too many clauses, keep it succinct")
+              if len(msg) > MAX_MESSAGE_CHARS:
+                  p.append("too long (%d chars), messages are short feature labels" % len(msg))
+              return p
+
+
+          # ---- which commits this push adds
+          if env("DELETED") == "true" or after in ("", ZERO):
+              print("Nothing to check: the push deletes a ref.")
+              sys.exit(0)
+          is_branch = ref.startswith("refs/heads/")
+          branch = ref[len("refs/heads/"):] if is_branch else ""
+          if before and before != ZERO and git("cat-file", "-t", before).strip() == "commit":
+              commits = git("rev-list", "%s..%s" % (before, after)).split()
+          else:
+              others = [r for r in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin").split()
+                        if r not in ("refs/remotes/origin/HEAD", "refs/remotes/origin/" + branch)]
+              commits = git("rev-list", after, "--not", *others).split() if others else git("rev-list", after).split()
+          print("Checking %d new commit(s) on %s (%s repo)." % (len(commits), ref, "public" if public else "private"))
+
+          # ---- 7 branches
+          if is_branch and env("CREATED") == "true" and branch != default_branch:
+              others = [r for r in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin").split()
+                        if r not in ("refs/remotes/origin/HEAD", "refs/remotes/origin/" + branch)]
+              if public and others:
+                  err("new branch %s: public repos take the default branch only" % branch)
+              else:
+                  print("New branch %s (allowed in a private repo)." % branch)
+
+          # ---- 8 history
+          if env("FORCED") == "true":
+              warn("this push rewrote published history of %s (force push)" % ref)
+
+          for c in commits:
+              # 1 identity
+              for e in sorted(set(git("log", "-1", "--format=%ae%n%ce", c).split())):
+                  if not any(re.fullmatch(a, e) for a in ALLOWED_EMAILS):
+                      err("commit email %s is not the moollc GitHub noreply address" % e, c)
+              body = git("log", "-1", "--format=%B", c)
+              msg = body.strip()
+              merge = len(git("log", "-1", "--format=%P", c).split()) > 1
+              # 2 AI credit lines
+              for line in body.splitlines():
+                  if any(re.search(t, line.strip(), re.I) for t in AI_CREDIT):
+                      err("AI credit line in the message: %s" % line.strip()[:80], c)
+              # 3 message rules
+              if msg and not merge and not re.match(r"^(Merge |Revert |fixup! |squash! |amend! )", msg):
+                  for prob in message_problems(msg):
+                      err("commit message %s: %s" % (repr(msg.splitlines()[0][:60]), prob), c)
+              # 4 files
+              tree = git("diff-tree", "--root", "--no-commit-id", "-r", "--diff-filter=AM", "--name-only", c)
+              for path in tree.splitlines():
+                  if any(re.search(p, path) for p in PATHS) and not path.endswith(".env.example"):
+                      err("adds a path that should not be committed: %s" % path, c)
+                  if any(re.search(p, path) for p in PERSONAL):
+                      (err if public else warn)("a file path holds a personal name or path", c)
+                  size = git("cat-file", "-s", "%s:%s" % (c, path)).strip()
+                  size = int(size) if size.isdigit() else 0
+                  if size > 50 * 1048576:
+                      err("adds a %d MB file: %s" % (size // 1048576, path), c)
+                  elif size > 5 * 1048576:
+                      warn("adds a %d MB file: %s" % (size // 1048576, path), c)
+              # 5 secrets and 6 personal, added lines only
+              diff = git("show", "--format=", "-U0", "--no-color", c, "--", ".", ":(exclude)*.lock",
+                         ":(exclude)package-lock.json", ":(exclude)*.svg", ":(exclude)*.min.js")
+              path = ""
+              for line in diff.splitlines():
+                  if line.startswith("+++ "):
+                      path = line[6:] if line.startswith("+++ b/") else line[4:]
+                      continue
+                  if not line.startswith("+") or "precheck-ok" in line:
+                      continue
+                  for s in SECRETS:
+                      m = re.search(s, line, re.I)
+                      if m and not re.search(r"[\"'][A-Z_]+[\"']$", m.group(0)):
+                          err("secret-shaped text (%d chars) in %s" % (len(m.group(0)), path), c)
+                          break
+                  for p in PERSONAL:
+                      try:
+                          m = re.search(p, line)
+                      except re.error:
+                          m = None
+                      if m:
+                          # The matched text is never printed: a public repo's logs are public.
+                          (err if public else warn)("personal name or path in %s" % path, c)
+                          break
+
+          if not PERSONAL:
+              print("::notice::Personal names and paths were not checked: the repo has no GUARD_PERSONAL_PATTERNS secret.")
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a") as fh:
+                  fh.write("### Push guard\n\n%d new commit(s), %d error(s), %d warning(s)\n\n" % (len(commits), len(errors), len(warns)))
+                  for e in errors:
+                      fh.write("- error: %s\n" % e)
+                  for w in warns:
+                      fh.write("- warning: %s\n" % w)
+          print("Push guard: %d error(s), %d warning(s)." % (len(errors), len(warns)))
+          sys.exit(1 if errors else 0)
+          # --- guard end ---
+          GUARD

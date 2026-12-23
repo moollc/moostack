@@ -29,6 +29,7 @@ These started as working habits from production use and were rewritten so they t
 | [deck-copy-writing](deck-copy-writing/) | Pitch deck copy that matches the proposal, plus a publish check for the link |
 | [ui-ux-design-review](ui-ux-design-review/) | Design rules and a screenshot checklist for small apps and graphics |
 | [invoice-layout-design](invoice-layout-design/) | Settled layout rules for invoices and money tables |
+| [push-guard](push-guard/) | One shared GitHub check that every repo runs on each push: commit rules, AI credit lines, secrets and personal strings |
 
 ## Install
 
