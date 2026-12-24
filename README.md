@@ -18,6 +18,7 @@ These started as working habits from production use and were rewritten so they t
 | [natural-writing-style](natural-writing-style/) | Concise human voice for emails, messages and proposals, without AI punctuation tells |
 | [skill-quality-standard](skill-quality-standard/) | The bar every saved skill must meet so another model can run it cold |
 | [daily-process-improvement](daily-process-improvement/) | Turn verified friction into the smallest lasting fix, once a day |
+| [spec-limit-check](spec-limit-check/) | Catch limits an agent slipped into a build spec before anyone builds them |
 | [repo-check-workflow](repo-check-workflow/) | Fix bugs safely: one tree, one check command, a regression test per bug |
 | [repo-commit-style](repo-commit-style/) | Lowercase outcome-style commits, plain comments and clean user-facing repos |
 | [parallel-model-lanes](parallel-model-lanes/) | Run batch work across providers: one job per provider, right model per pass |
