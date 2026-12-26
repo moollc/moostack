@@ -4,7 +4,8 @@ The same on macOS, Linux, Windows (Git for Windows) and cloud machines. Needs gi
 
   install_system_hooks.py            turn it on, or refresh it after this folder changed or moved
   install_system_hooks.py --cloud    the same for a throwaway cloud machine: also sets the owner's name and noreply address as the
-                                     commit author and lets a new branch go to a private repo, as the guard on GitHub does
+                                     commit author, lets a new branch go to a private repo, as the guard on GitHub does
+                                     and lets approved copies go to a public repo, because the approval pass runs there
   install_system_hooks.py --check    say whether it is on and list repos under the home folder that opt out
   install_system_hooks.py --off      turn it off
 
@@ -110,7 +111,7 @@ def main():
     write(NOTE, slashes(HERE) + "\n" + slashes(sys.executable) + "\n")
     options = os.path.join(SETTINGS, "options")
     if args == ["--cloud"]:
-        write(options, "private-branches\n")
+        write(options, "private-branches\npublic-copies\n")
         name, _, email = load("owner-identity")[0].partition(" ")
         git("config", "--global", "user.name", name)
         git("config", "--global", "user.email", email)

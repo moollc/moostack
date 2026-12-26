@@ -90,6 +90,20 @@ def visibility(slug, url):
         return "unknown"
 
 
+def has_beta(slug, url, vis):
+    """The private beta that belongs to one of the owner's public repos, or '' when pushing here needs no approval."""
+    owner, _, name = slug.partition("/")
+    if option("public-copies") or "github.com" not in url or vis == "PRIVATE" or name.lower().endswith("-beta"):
+        return ""
+    if owner.lower() not in {x.strip().lower() for x in load("house-owner")}:
+        return ""
+    beta = f"{slug}-beta"
+    if name.lower() in {x.strip().lower() for x in load("has-beta")}:
+        return beta  # listed, so it also holds on a machine that cannot see private repos
+    found = shutil.which("gh") and run(["gh", "repo", "view", beta, "--json", "visibility", "-q", ".visibility"]).returncode == 0
+    return beta if found else ""
+
+
 def allow_list():
     p = os.path.join(git("rev-parse", "--absolute-git-dir"), "precheck-allow")
     if not os.path.isfile(p):
@@ -123,8 +137,9 @@ def main():
     # ---- the remote and who can see it
     vis, slug = "no-remote", ""
     if remote:
-        url = git("remote", "get-url", remote, ok=True) or remote  # a push can name an address instead of a remote
-        slug = re.sub(r"\.git$", "", re.sub(r"^.*github\.com[:/]", "", url))
+        # git hands the hook the address it really pushes to, which can differ from the one it fetches from
+        url = (named[1] if prepush and len(named) > 1 else "") or git("remote", "get-url", remote, ok=True) or remote
+        slug = re.sub(r"\.git$", "", re.sub(r"^.*github\.com(:\d+)?[:/]+", "", url).rstrip("/"))
         vis = visibility(slug, url)
     problem = warn if vis in ("PRIVATE", "no-remote") else err
 
@@ -136,9 +151,12 @@ def main():
         # The owner works on the default branch, so a new remote branch is refused. The first push of a new repo is fine,
         # GIT_NEW_BRANCH_OK=1 overrides when the owner asked for one and a cloud machine may add branches to a private repo.
         heads = len(lines("ls-remote", "--heads", remote or "origin"))
-        for ln in sys.stdin.read().splitlines():
-            if len(ln.split()) != 4:
-                continue
+        refs = [ln for ln in sys.stdin.read().splitlines() if len(ln.split()) == 4]
+        beta = has_beta(slug, url, vis) if any(ln.split()[1] != ZERO for ln in refs) else ""
+        if beta and os.environ.get("PUBLIC_COPY_OK", "").lower() != slug.split("/")[1].lower():
+            early.append(f"{slug} is the public repo of an app that has a beta. Push to {beta} instead. The public repo only gets an approved copy: "
+                         f"the approval step sets PUBLIC_COPY_OK={slug.split('/')[1]} for that one push")
+        for ln in refs:
             _, lsha, rref, rsha = ln.split()
             if lsha == ZERO:
                 continue
@@ -285,7 +303,7 @@ def main():
     proof = os.path.join(HERE, "app-proof.conf")
     if os.path.isfile(proof):
         repos = {x.strip() for x in load("repo", proof)}
-        listed = bool(repos & {os.path.basename(slug), os.path.basename(top)})
+        listed = bool(repos & {re.sub(r"-beta$", "", os.path.basename(x)) for x in (slug, top)})
     if listed:
         places = [os.path.expanduser(x.strip()) for x in load("tools", proof)]
         tools = next((x for x in places if os.path.isdir(os.path.join(x, "mbt-phase2", "checks"))), places[-1] if places else tools)
