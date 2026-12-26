@@ -9,7 +9,7 @@ It reads only the commits a push adds. Old history is never checked.
 ## What it checks
 
 1. **Identity:** author and committer emails must be the moollc GitHub noreply address, or GitHub's own.
-2. **AI credit:** no Co-authored-by lines for AI tools, no Claude-Session lines, no "Generated with" lines.
+2. **AI credit:** no co-author lines for AI tools, no Claude-Session lines, no "Generated with" lines.
 3. **Commit message:** one line, lowercase, commas only, no "and", no dev words such as lint, fix or cleanup, no file
    names, no version numbers.
 4. **Files:** no junk or key files (.env, .DS_Store, node_modules, keys). Over 50 MB fails, over 5 MB warns.
@@ -40,7 +40,7 @@ patterns file can be pasted in.
 The guard on GitHub can only mark a push as failed after it lands. On a computer you can also check before the push goes
 out, in every repo at once. It needs git and Python 3.9 or newer, no login.
 
-A cloud machine (put this in the environment's setup script):
+The `install.py` at the top of this repo does all of this for the owner. By hand, on a cloud machine (put this in the environment's setup script):
 
 ```
 git clone --depth 1 https://github.com/moollc/moostack ~/.push-guard

@@ -6,6 +6,31 @@ Public, general-purpose skill bundles for coding and personal agents. Each bundl
 
 These started as working habits from production use and were rewritten so they travel. They are not a hosted product and they are not tied to one model vendor.
 
+## Use it
+
+Say this to your agent, on any computer or cloud machine:
+
+> **use moostack from my github**
+
+For the agent, these two lines do the whole setup. Running them again updates it.
+
+```
+if [ -d ~/.moostack/repo ]; then git -C ~/.moostack/repo pull -q --ff-only; else git clone -q --depth 1 https://github.com/moollc/moostack ~/.moostack/repo; fi
+python3 ~/.moostack/repo/install.py
+```
+
+In Windows PowerShell:
+
+```
+if (Test-Path "$HOME\.moostack\repo") { git -C "$HOME\.moostack\repo" pull -q --ff-only } else { git clone -q --depth 1 https://github.com/moollc/moostack "$HOME\.moostack\repo" }
+python "$HOME\.moostack\repo\install.py"
+```
+
+- It copies every skill to the agents it finds: Claude Code, Codex, Cursor, Gemini. A skill you made or changed yourself is left alone.
+- If the person asking owns this GitHub account, add `--mine`. That also checks every `git push` on the machine against the owner's rules
+  before it leaves. On a cloud machine it sets the owner as the commit author too. Anyone else gets only the skills.
+- It needs git and Python 3.9 or newer. New sessions load the skills by themselves. In the current one, open the `SKILL.md` that fits the task.
+
 ## Bundles
 
 | Bundle | What it is |
@@ -32,7 +57,7 @@ These started as working habits from production use and were rewritten so they t
 | [invoice-layout-design](invoice-layout-design/) | Settled layout rules for invoices and money tables |
 | [push-guard](push-guard/) | One shared GitHub check that every repo runs on each push: commit rules, AI credit lines, secrets and personal strings |
 
-## Install
+## Install one by hand
 
 Copy a bundle folder into your agent's skill library:
 
@@ -44,7 +69,7 @@ Each `SKILL.md` starts with the usual `name` and `description` frontmatter.
 
 For [jamaican-transcription](jamaican-transcription/), also run `./install.sh` once (Python 3.12+ and ffmpeg). That creates its own venv and does not touch other Python environments. See that bundle's README for environment variables and CLI examples.
 
-The other bundles have no install step.
+The other bundles have no install step of their own.
 
 ## License
 

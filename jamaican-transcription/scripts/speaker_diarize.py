@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speaker diarization with Resemblyzer d-vectors, librosa pyin pitch, and mid-segment splits."""
+"""Speaker diarization with Resemblyzer d-vectors, librosa pyin pitch and mid-segment splits."""
 
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ name: push guard
 #
 # Rules, the same ones the owner's local git hooks enforce:
 #   1 identity   author and committer emails must be the moollc GitHub noreply address (or GitHub's own)
-#   2 AI credit  no Co-authored-by lines for AI tools, no Claude-Session lines, no "Generated with" lines
+#   2 AI credit  no co-author lines for AI tools, no Claude-Session lines, no "Generated with" lines
 #   3 message    one line, lowercase, commas only, no "and", no dev words, no file names, no version numbers
 #   4 files      no junk or key files, error over 50 MB, warning over 5 MB
 #   5 secrets    no key or token shaped text in added lines

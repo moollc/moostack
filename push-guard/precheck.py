@@ -98,7 +98,8 @@ def has_beta(slug, url, vis):
     if owner.lower() not in {x.strip().lower() for x in load("house-owner")}:
         return ""
     beta = f"{slug}-beta"
-    if name.lower() in {x.strip().lower() for x in load("has-beta")}:
+    known = os.path.join(HERE, "betas.conf")
+    if os.path.isfile(known) and name.lower() in {x.strip().lower() for x in load("has-beta", known)}:
         return beta  # listed, so it also holds on a machine that cannot see private repos
     found = shutil.which("gh") and run(["gh", "repo", "view", beta, "--json", "visibility", "-q", ".visibility"]).returncode == 0
     return beta if found else ""
@@ -203,6 +204,8 @@ def main():
                 continue
             if junk.search(path) and not path.endswith(".env.example"):
                 err(f"{c[:8]} adds a path that should not be committed: {path}")
+            if vis == "PUBLIC" and os.path.basename(path) in ("BETA.md", "betas.conf"):
+                err(f"{c[:8]} puts {path} in a public repo. It belongs only in the private beta, leave it out of the copy")
             size = git("cat-file", "-s", head.split()[3], ok=True)
             size = int(size) if size.isdigit() else 0
             if size > 5242880:
@@ -219,6 +222,9 @@ def main():
             extra.append(rule(ln[10:]))
         elif ln and not ln.startswith("#") and not re.match(r"[a-z-]+: ", ln):
             extra.append(rule(ln))
+    known = os.path.join(HERE, "betas.conf")
+    if vis == "PUBLIC" and os.path.isfile(known):  # a public repo does not say which apps have a private beta
+        extra += [rf"\b{re.escape(x.strip())}-beta\b" for x in load("has-beta", known)]
     secret, personal = either(load("secret"), re.I), either(load("personal") + extra)
     seen = {}
     for c in commits:
