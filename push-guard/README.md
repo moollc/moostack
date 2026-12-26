@@ -19,17 +19,47 @@ It reads only the commits a push adds. Old history is never checked.
    Without the secret this check is skipped, with a notice.
 7. **Branches:** public repos take the default branch only. Private repos may add branches.
 8. **History:** a force push gets a warning.
+9. **Content:** the pushed files are compared with the version before the push. New problems fail: code or JSON that does
+   not parse, a link to a file or section that is not there, a comma before "and", a long dash or an AI credit in a guide.
+   Smaller ones warn. Problems that were there before are only counted. See [checks.py](checks.py).
 
-A line holding `precheck-ok` is skipped by the secret and personal checks.
+A line holding `precheck-ok` is skipped by the secret, personal, link and writing checks.
 
 ## Adding it to a repo
 
 Copy [caller.yml](caller.yml) into the repo as `.github/workflows/push-guard.yml`. The check itself lives in this
 repo's [.github/workflows/guard.yml](../.github/workflows/guard.yml).
+The content checks are [new_problems.py](new_problems.py) and [checks.py](checks.py).
 
 For the personal check, add a repository secret named `GUARD_PERSONAL_PATTERNS` with one extended regex per line.
 A line that starts with `personal: ` counts without that prefix. Any other `kind: ` line is skipped, so a whole
 patterns file can be pasted in.
+
+## Stopping a bad push before it leaves
+
+The guard on GitHub can only mark a push as failed after it lands. On a computer you can also check before the push goes
+out, in every repo at once. It needs git and Python 3.9 or newer, no login.
+
+A cloud machine (put this in the environment's setup script):
+
+```
+git clone --depth 1 https://github.com/moollc/moostack ~/.push-guard
+python3 ~/.push-guard/push-guard/install_system_hooks.py --cloud
+```
+
+Linux or macOS: the same two lines without `--cloud`. Windows, in PowerShell with Git for Windows installed:
+
+```
+git clone --depth 1 https://github.com/moollc/moostack "$HOME\.push-guard"
+python "$HOME\.push-guard\push-guard\install_system_hooks.py"
+```
+
+- `--cloud` also sets the repo owner as the commit author and lets a new branch go to a private repo.
+- `--check` says whether it is on, `--off` turns it off.
+- Set `GUARD_PERSONAL_PATTERNS` on the machine for the personal check, with the same text as the repository secret.
+- If the folder goes missing, pushes are refused with the reason. `git push --no-verify` still skips it, which the guard on
+  GitHub then reports.
+- Names of people: a common first name with a surname is caught. A full name check runs only on the owner's Macs.
 
 ## Options
 

@@ -1,0 +1,42 @@
+#!/bin/sh
+# git-hygiene dispatcher: git runs this for every repo on this account (core.hooksPath in the global git config).
+# pre-push goes through push_gate.py first. Then, for every hook, the repo's own .git/hooks file still runs.
+hook=${0##*/}
+# git runs hooks many times per commit, so the usual cases are worked out without starting git again
+common=${GIT_DIR:-.git}
+if [ -f "$common/commondir" ]; then  # a linked worktree
+  read -r main < "$common/commondir"
+  case $main in /*|?:*) common=$main;; *) common=$common/$main;; esac
+elif [ ! -f "$common/HEAD" ]; then
+  common=$(git rev-parse --git-common-dir 2>/dev/null)
+fi
+own="$common/hooks/$hook"
+if [ "$hook" != pre-push ]; then
+  if [ -n "$common" ] && [ -x "$own" ]; then exec "$own" "$@"; fi
+  exit 0
+fi
+
+# apps started from the desktop have a short PATH
+PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"; export PATH
+settings=${0%/*}/..
+tools=; python=
+[ -f "$settings/tools.path" ] && { read -r tools; read -r python; } < "$settings/tools.path"
+if [ ! -f "$tools/push_gate.py" ]; then
+  echo "git-hygiene: PUSH REFUSED, the checks are missing: they should be in ${tools:-a folder that was never set}." >&2
+  echo "Is the drive connected? If the folder moved, run install_system_hooks.py from its new place." >&2
+  exit 1
+fi
+works() { "$@" -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; }
+if [ -n "$python" ] && works "$python"; then :
+elif works python3; then python=python3
+elif works python; then python=python
+else
+  echo "git-hygiene: PUSH REFUSED, the checks need Python 3.9 or newer and none was found." >&2
+  exit 1
+fi
+refs=$(cat)
+printf '%s\n' "$refs" | "$python" "$tools/push_gate.py" pre-push "$1" "$2" >&2 || exit 1
+if [ -n "$common" ] && [ -x "$own" ] && ! grep -q "git-hygiene" "$own"; then
+  if [ -n "$refs" ]; then printf '%s\n' "$refs"; fi | "$own" "$@" || exit 1
+fi
+exit 0

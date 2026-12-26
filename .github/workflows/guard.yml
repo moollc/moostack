@@ -13,6 +13,8 @@ name: push guard
 #                error on a public repo, warning on a private one
 #   7 branches   public repos take the default branch only, private repos may add branches
 #   8 history    a force push is flagged
+#   9 content    files this push adds or changes: code that does not parse, dead links, the owner's writing rules, AI credits
+#                (push-guard/checks.py). Problems that were there before are counted, never blocked
 
 on:
   workflow_call:
@@ -261,3 +263,22 @@ jobs:
           sys.exit(1 if errors else 0)
           # --- guard end ---
           GUARD
+
+      - name: Get the content checks
+        if: ${{ !cancelled() && github.event.deleted != true }}
+        uses: actions/checkout@v5
+        with:
+          repository: moollc/moostack
+          path: .push-guard-tools
+          sparse-checkout: push-guard
+          persist-credentials: false
+
+      - name: Check the content this push adds
+        if: ${{ !cancelled() && github.event.deleted != true }}
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          pipx install ruff==0.17.8 >/dev/null || echo "::notice::ruff could not be installed, python lint skipped"
+          python3 .push-guard-tools/push-guard/new_problems.py "$BEFORE" "$AFTER" --house-style
