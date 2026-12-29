@@ -1,6 +1,6 @@
 # push guard
 
-One shared GitHub check that every repo runs on each push. Local git hooks only run on one computer, so cloud agents
+One shared GitHub check that every repo runs on each push. Local git hooks only run on one computer, so remote machines
 and GitHub apps skip them. This check runs on GitHub instead, so a push that breaks the rules fails no matter who
 made it.
 
@@ -9,7 +9,7 @@ It reads only the commits a push adds. Old history is never checked.
 ## What it checks
 
 1. **Identity:** author and committer emails must be the moollc GitHub noreply address, or GitHub's own.
-2. **AI credit:** no co-author lines for AI tools, no Claude-Session lines, no "Generated with" lines.
+2. **AI credit:** no co-author lines for tools, no session credit lines, no "Generated with" lines.
 3. **Commit message:** one line, lowercase, commas only, no "and", no dev words such as lint, fix or cleanup, no file
    names, no version numbers.
 4. **Files:** no junk or key files (.env, .DS_Store, node_modules, keys). Over 50 MB fails, over 5 MB warns.

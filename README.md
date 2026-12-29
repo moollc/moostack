@@ -4,17 +4,17 @@
 
 Website: [moostack.moo.llc](https://moostack.moo.llc)
 
-Public, general-purpose skill bundles for coding and personal agents. Each bundle is a folder you can copy into Cursor, Claude Code or another agent that loads `SKILL.md` files. The published skill files are machine-agnostic: they contain no host-specific paths, private names or account details.
+Public, general-purpose skill bundles for coding and personal assistants. Each bundle is a folder you can copy into a coding assistant that loads `SKILL.md` files. The published skill files are machine-agnostic: they contain no host-specific paths, private names or account details.
 
 These started as working habits from production use and were rewritten so they travel. They are not a hosted product and they are not tied to one model vendor.
 
 ## Use it
 
-Say this to your agent, on any computer or cloud machine:
+Say this to your coding assistant, on any computer:
 
 > **use moostack from my github**
 
-For the agent, these two lines do the whole setup. Running them again updates it.
+For the assistant, these two lines do the whole setup. Running them again updates it.
 
 ```
 if [ -d ~/.moostack/repo ]; then git -C ~/.moostack/repo pull -q --ff-only; else git clone -q --depth 1 https://github.com/moollc/moostack ~/.moostack/repo; fi
@@ -28,7 +28,7 @@ if (Test-Path "$HOME\.moostack\repo") { git -C "$HOME\.moostack\repo" pull -q --
 python "$HOME\.moostack\repo\install.py"
 ```
 
-- It copies every skill to the agents it finds: Claude Code, Codex, Cursor, Gemini. A skill you made or changed yourself is left alone.
+- It copies every skill to the coding assistants it finds. A skill you made or changed yourself is left alone.
 - If the person asking owns this GitHub account, add `--mine`. That also checks every `git push` on the machine against the owner's rules
   before it leaves. On a cloud machine it sets the owner as the commit author too. Anyone else gets only the skills.
 - It needs git and Python 3.9 or newer. New sessions load the skills by themselves. In the current one, open the `SKILL.md` that fits the task.
@@ -41,11 +41,11 @@ python "$HOME\.moostack\repo\install.py"
 | [human-paced-browser](human-paced-browser/) | Browse, shop and fill web apps like a calm person rather than a scraper |
 | [whatsapp-web-safety](whatsapp-web-safety/) | Everyday WhatsApp Web work with human pacing, sender attribution, voice notes and draft approval |
 | [low-burn-agent-workflow](low-burn-agent-workflow/) | Spend the least quota that still gets the result and pick the fastest honest path first |
-| [web-llm-offload](web-llm-offload/) | Hand heavy drafting and review to ChatGPT web or Gemini web, then validate the output |
+| [web-llm-offload](web-llm-offload/) | Hand heavy drafting and review to a web model, then validate the output |
 | [natural-writing-style](natural-writing-style/) | Concise human voice for emails, messages and proposals, without AI punctuation tells |
 | [skill-quality-standard](skill-quality-standard/) | The bar every saved skill must meet so another model can run it cold |
 | [daily-process-improvement](daily-process-improvement/) | Turn verified friction into the smallest lasting fix, once a day |
-| [spec-limit-check](spec-limit-check/) | Catch limits an agent slipped into a build spec before anyone builds them |
+| [spec-limit-check](spec-limit-check/) | Catch limits an assistant slipped into a build spec before anyone builds them |
 | [repo-check-workflow](repo-check-workflow/) | Fix bugs safely: one tree, one check command, a regression test per bug |
 | [repo-commit-style](repo-commit-style/) | Lowercase outcome-style commits, plain comments and clean user-facing repos |
 | [parallel-model-lanes](parallel-model-lanes/) | Run batch work across providers: one job per provider, right model per pass |
@@ -61,11 +61,10 @@ python "$HOME\.moostack\repo\install.py"
 
 ## Install one by hand
 
-Copy a bundle folder into your agent's skill library:
+Copy a bundle folder into your coding assistant's skill library:
 
-- **Cursor:** `.cursor/skills/` in a project, or `~/.cursor/skills/` to use it everywhere
-- **Claude Code:** `.claude/skills/` in a project, or `~/.claude/skills/`
-- **Other agents:** point the skill path at the folder, or paste `SKILL.md` into the agent's skill library
+- **A coding assistant:** its skills folder in a project, or the matching folder in your home directory
+- **Other assistants:** point the skill path at the folder, or paste `SKILL.md` into the assistant's skill library
 
 Each `SKILL.md` starts with the usual `name` and `description` frontmatter.
 
