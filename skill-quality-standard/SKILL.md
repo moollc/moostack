@@ -55,4 +55,4 @@ A skill is a working playbook another model will follow cold, with no memory of 
 
 ## Auditing existing skills
 
-For each skill: check the description triggers, run through the steps as a cold reader, flag missing sections, vague steps, untested claims, stale facts, personal identifiers and identifying phrasing. Fix them, keep every real lesson already in it, then save and sync.
+For each skill: check the description triggers, run through the steps as a cold reader, flag missing sections, vague steps, claims nobody checked, stale facts, personal identifiers and identifying phrasing. Fix them, keep every real lesson already in it, then save and sync.

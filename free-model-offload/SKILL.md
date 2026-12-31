@@ -40,7 +40,7 @@ Requests that carry personal data set the router's "deny data collection" option
 - **Retention seen that day:** Google AI Studio kept prompts about 55 days, Cohere about 30 days, Recursive retained prompts. None trained on them, which is why they qualified, but say so to the user if retention matters.
 - **Blocked for personal data:** the `nvidia/*`, `liquid/*`, `thinkingmachines/*`, `deepseek/*`, `baidu/*` and `dots*` families (free endpoints trained on prompts or had no clear policy).
 - **Public-only list:** `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-lightning`, `nvidia/nemotron-3.5-super-vl`. Run them only with training allowed and no fallback (for example `--allow-training --no-fallback`) and only on public or synthetic text.
-- **Untested:** `inclusionai/ling-3.2-flash:free` and `particle-ai/particle-1:free`. Try them on public text before trusting them.
+- **Others to try:** `inclusionai/ling-3.2-flash:free` and `particle-ai/particle-1:free`. Try them on public text before trusting them.
 - Don't set `zdr: true` by default. Zero data retention filters out most free endpoints, so the cascade empties. Use the deny-data-collection option instead and pick providers by retention when it matters.
 
 ## Keys

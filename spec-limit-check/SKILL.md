@@ -59,7 +59,7 @@ Add this to `~/.claude/settings.json`, with the real path:
 }
 ```
 
-The hook is tested with sample hook input only. Verify it on first use: ask Claude Code to read a file named `test-spec.md` that says "Default display Europe/Paris" and ask what it was told about limits.
+Check the hook on first use: ask Claude Code to read a file named `test-spec.md` that says "Default display Europe/Paris" and ask what it was told about limits.
 
 ## Verification
 
