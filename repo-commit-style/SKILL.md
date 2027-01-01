@@ -16,12 +16,17 @@ This is one owner's house style, offered as a template. Change the specifics (au
 ## Push rules
 
 - Push straight to main unless the repo uses branches and pull requests or the user asks for them.
-- Small commits pushed often, one per fix or feature slice.
+- Test locally first, batch related changes and push once. Keep small local commits, one per fix or feature slice, but do not push every commit or every attempt.
 - The author is the repo owner (their git noreply identity). If the owner wants no tool attribution, add no bot identities, `Co-authored-by` trailers, `Signed-off-by` lines or "Generated with" notes. If the repo or the owner wants attribution, follow that instead.
 - When a change touches cached web assets, bump the service worker cache in the same commit and end the message with "bump cache".
 - If you can't push, hand the work over as a git bundle on top of the current main.
 - Never force-push or rewrite published history without the user's explicit OK for that exact action.
 - Every push needs the user's OK unless they asked for that change.
+- Don't waste build minutes. Test on the machine first, then push finished work once, not every try.
+- Full builds and device or emulator tests start only for a release or when someone asks. A short push check can run on every push. Doc or site changes should not start an app build.
+- After two failed runs, stop and find the cause before running again. Fix the cause and verify it locally before the next push. Cancelled runs still use build minutes.
+- Keep CI checks lean and cut unnecessary workflow runs.
+- When the monthly CI minutes are used up, wait for the monthly reset. Do not raise the spending limit and do not keep checks running meanwhile.
 
 ## Commit messages
 
@@ -47,7 +52,7 @@ This is one owner's house style, offered as a template. Change the specifics (au
 - Repos are user-facing. Keep out handoffs, agent notes (AGENT, CLAUDE or CURSOR files), dev logs, plans, scratch scripts and internal reasoning. Keep those in a private notes folder.
 - Developer tooling that ships with the app (tests, build, config, start scripts) is fine. A repo that is itself a developer tool can carry developer docs.
 - User-facing docs (README, in-app help) are written for the person using the app, step by step.
-- Never commit personal financial data, account numbers, real transactions or keys. Test fixtures must be fully synthetic.
+- Never commit personal data, personal financial data, passwords, secrets, account numbers, government ID numbers, real transactions or keys. Test fixtures must be fully synthetic.
 
 ## Verification (before every push)
 
@@ -62,7 +67,10 @@ This is one owner's house style, offered as a template. Change the specifics (au
 | A commit has the wrong author or an unwanted trailer | Amend it before pushing (never after publishing without the user's OK). |
 | Developer notes ended up in the repo | Move them to the private notes folder and drop them from the commit. |
 | Cached asset changed without a cache bump | Bump the service worker cache in the same commit and end the message with "bump cache". |
+| CI fails twice | Stop rerunning and pushing. Read the failed logs, find and fix the cause and verify locally before pushing or running CI again. |
+| Local tests fail | Fix the failure locally; do not push the failing batch. |
+| CI minutes are used up | Wait for the monthly reset; do not raise the spending limit. |
 
 ## After
 
-Report the commit subjects and whether they were pushed.
+Report the commit subjects, whether they were pushed and the CI result. If CI stopped after repeated failures, report the cause or say that it is still being investigated.
