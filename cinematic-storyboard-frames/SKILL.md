@@ -26,6 +26,12 @@ Works with: an agent that can use ChatGPT or Gemini on the web (or an image API)
 - A storyboard folder for the project.
 - Python with PIL for the contact sheet.
 
+## Plan before the first frame
+1. Name the payoff: the one image the sequence builds toward (the reveal, the result or the end line's picture). Check that the opening sets it up and that the last frame delivers it.
+2. Give each shot a short record: shot ID, what happens, shot size, screen direction of any movement, incoming eyeline and what motivates the cut to the next shot. Add these to the shot list fields above when the board will be handed to an edit.
+3. Keep the same screen direction across neighbouring shots unless a visible turn motivates the reversal.
+4. Still generate one frame at a time in shot order (see Rules). The plan guides each prompt; it is not a reason to batch.
+
 ## Steps
 
 1. Tool routing, cheapest first:
@@ -48,6 +54,11 @@ Works with: an agent that can use ChatGPT or Gemini on the web (or an image API)
 - Place matches the real location (terrain, vegetation, buildings). Flag any landmark that is a stand-in when no reference photo exists.
 - Wardrobe, eyeline and props are right; no text artifacts.
 
+## Verification (whole board, after the last frame)
+- Read the contact sheets in order with the captions hidden. Each frame should show where to look and why the next cut happens.
+- Compare each frame with the next one. Flag an unexplained jump in eyeline, screen direction, light or time of day and a prop or wardrobe change between frames that should match.
+- Shrink the board until each panel is about 120 px wide. The subject and point of focus should still read.
+
 ## Failure modes and fixes
 
 | Problem | Fix |
@@ -56,7 +67,9 @@ Works with: an agent that can use ChatGPT or Gemini on the web (or an image API)
 | Look drifts between frames | Keep the same chat and start with "Same look and same <place>". |
 | Text or signage in the frame | Add "no text, no signage" and regenerate. |
 | Web quota limited | Switch to the other web app, then the paid backup with the user's OK. |
+| Screen direction flips between neighbouring frames | Regenerate the later frame with the same direction stated, unless the action turns. |
+| A prop, wardrobe or light changes between frames that should match | Restate the matching detail from the earlier frame in the prompt and regenerate. |
 
 ## After
 
-Send the new frame plus the latest contact sheet, with a one or two sentence pass or list of misses, then move to the next frame.
+Send the new frame plus the latest contact sheet, with a one or two sentence pass or list of misses, then move to the next frame. After the last frame, run the whole-board check and send the final contact sheets with the shot records.
