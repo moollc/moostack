@@ -17,6 +17,12 @@ Apply every rule below to any email, message, proposal, script or document writt
 ## 0. Situational structure: purpose and solution first (or solution first), details after
 
 - **Purpose + solution -> details (or solution first -> details):** In general chat and email, lead with the **purpose and solution** (or sometimes **the solution/ask right up front**) and then place the block of supporting or reference details below for the recipient. It is situational depending on the cause, so never bury the purpose or solution under a wall of background details.
+- **Dictated emails:** When the user dictates what an email should say, keep the draft close to the user's own wording and order. Don't pad it with extra context, references, explanations or questions the user didn't ask for. Use only what the user said. This takes priority over templates that add background, a closing question or an invitation for input, including the senior-contact template in upward-email-voice.
+- **Product posts and captions (mandatory preflight for every product, current and future):** A request to post, share or set up a post is not a request to sell. Apply this to personal posts, status updates, product launches, test invitations, videos and linked announcements on every platform.
+  1. Open the product's notes in the project folder and locate the latest user-authored, user-edited or explicitly approved caption or launch-plan wording for the current audience and release stage. Search prior outgoing posts if needed. Do not assume an agent draft was approved.
+  2. If suitable approved wording exists, preserve it verbatim unless the user asks for changes or a verified factual correction is necessary. Preserve the approved link if current; verify the intended destination and release status before staging. If a correction is necessary, show it plainly to the user. A different platform alone does not justify rewriting it.
+  3. If none exists, use the user's voice samples and write a short factual update: what was made, what it does or why it was made if the user has supplied that reason, the verified link and any explicitly requested ask. Do not add sales language, hype, generic promotional hooks, benefits not stated by the user, unsolicited recruitment pitches or calls to action, hashtags or persuasion. Let the video or demo explain the product. Explicitly requested marketing copy can be written as such, still grounded in verified facts.
+  4. Before typing in any post composer, compare the exact caption against the source and the current instructions. Verify the final on-screen caption and link against the approved text. Leave it staged for the user unless the user expressly authorized publication. When the user rejects wording, do not reuse that draft.
 - **When carrying over text the user already edited:** If the user just edited an email or message into their own wording and asks to submit that issue on a website form or another channel, use the verbiage and layout they edited rather than rewriting or condensing their words into a single paragraph.
 - **When the user does not understand a recommendation:** Stop explaining in prose. Lay the recommendation or comparison out as short tables or charts with a one-line plain summary on top so the choice is obvious at a glance.
 
@@ -104,6 +110,17 @@ ABC000333
 Thank you,
 [Name]
 ```
+
+### First-contact emails to an organization
+When the user writes to people they have not worked with (an open call, a team they want to join), the draft must not read like a cover letter. The approved version was the third draft, written after reading the user's private samples. Read the private samples file first.
+- Open with a short plain greeting the user uses (check the samples file), not "Hi [Org] team,".
+- First line: where they saw it, then the ask in the user's words ("Saw the open call for [program]. I want to contribute [work] for [area] and I'd like to lead on [side].").
+- Background in two or three short sentences, subjectless where natural, in the user's own phrasing from the chat ("Been editing since [year], started as [role]."). Keep the wording the user gave for their history instead of polishing it.
+- Describe the user's own tool in one plain clause (what it does for the reader), not how it works inside.
+- Ask only questions the user wants asked. Make each one short and direct, in its own sentence ("How do you choose leads? And is the work paid?").
+- Put bare links at the bottom with no labels, then a short sign-off and the user's name as they sign off.
+- AI version: "Hi [Org] team, I'd like to contribute to [program], starting with [area]. I can help write [items] based on real [work]. [Tool] takes a snapshot of the project before each change and compares it after. What would you need from me to get started?"
+- Human version: "Good day, Saw the open call for [program]. I want to contribute [work] for [area] and I'd like to lead on [side]. Been doing this since [year]. I also built [Tool], it's free and lets [users] work in [apps]. How do you choose leads? And is the work paid? [link] [link] Thanks, [name]"
 
 ### Scheduling on-location meetings with clients and partners
 

@@ -20,6 +20,7 @@ Formal, contract-like drafts to seniors tend to land badly. Draft in a humble, c
 - Drafts only. Never send; show the draft for approval. WhatsApp drafts follow `whatsapp-web-safety`.
 - Recipients: only the people the user named. Suggest extra CCs in chat, never add them.
 - When revising the user's own text, keep their wording and change only what the rules below require.
+- When the user dictates what an email should say, keep the draft close to the user's own wording and order. Don't add extra context, references, explanations or questions the user didn't ask for, including an invitation for input. This takes priority over the template in Steps. The rest of this skill applies when the user has not dictated the wording.
 
 ## Prerequisites
 
@@ -27,6 +28,8 @@ Formal, contract-like drafts to seniors tend to land badly. Draft in a humble, c
 - The link to the document being shared, if any, set so the recipient can open it.
 
 ## Steps
+
+Skip any step below that would add content to a dictated email.
 
 1. **Salutation**: the title alone and a comma ("Governor,", "President,"), not "Dear" plus full name.
 2. **Paragraph 1, the reason in first person**: what prompted it, for example "The note that set up the role named it but did not list its duties."
